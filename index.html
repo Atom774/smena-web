@@ -12,50 +12,86 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #fff; }
 #app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-.header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; padding-top: calc(16px + env(safe-area-inset-top)); border-bottom: 1px solid #1e293b; background: #0f172a; z-index: 5; }
-.greeting { color: #94a3b8; font-size: 13px; }
-.header-name { color: #fff; font-size: 17px; font-weight: 700; margin-top: 2px; }
-.logout-btn { background: #334155; color: #cbd5e1; padding: 8px 14px; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; }
-.content { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; }
-.auth-box { display: flex; flex-direction: column; justify-content: center; align-items: stretch; height: 100%; padding: 32px 24px; max-width: 440px; margin: 0 auto; width: 100%; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; padding-top: calc(14px + env(safe-area-inset-top)); border-bottom: 1px solid #1e293b; background: #0f172a; z-index: 5; flex-shrink: 0; }
+.greeting { color: #94a3b8; font-size: 12px; }
+.header-name { color: #fff; font-size: 16px; font-weight: 700; margin-top: 2px; }
+.logout-btn { background: #334155; color: #cbd5e1; padding: 7px 12px; border: none; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.content { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+
+/* Tabs */
+.tabs { display: flex; background: #0f172a; border-bottom: 1px solid #1e293b; flex-shrink: 0; }
+.tab { flex: 1; padding: 14px 10px; text-align: center; color: #64748b; font-size: 13px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.tab.active { color: #22d3ee; border-bottom-color: #22d3ee; }
+
+/* Вход */
+.auth-box { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 32px 24px; max-width: 440px; margin: 0 auto; width: 100%; }
 .logo { font-size: 36px; font-weight: 900; color: #22d3ee; text-align: center; margin-bottom: 8px; }
 .sub-logo { font-size: 15px; color: #94a3b8; text-align: center; margin-bottom: 36px; }
-.input { background: #1e293b; color: #fff; padding: 15px 16px; border-radius: 12px; margin-bottom: 14px; font-size: 16px; border: 1px solid #334155; outline: none; width: 100%; }
+.input { background: #1e293b; color: #fff; padding: 14px 16px; border-radius: 12px; margin-bottom: 12px; font-size: 16px; border: 1px solid #334155; outline: none; width: 100%; }
 .input:focus { border-color: #22d3ee; }
-.btn-primary { background: #0284c7; color: #fff; padding: 16px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 4px; }
+.btn-primary { background: #0284c7; color: #fff; padding: 15px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; }
 .btn-primary:disabled { opacity: 0.6; }
+.btn-secondary { background: #334155; color: #fff; padding: 12px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
 .link-btn { background: none; border: none; color: #22d3ee; text-align: center; font-size: 14px; padding: 18px 0; cursor: pointer; width: 100%; }
-.worker-body { display: flex; flex-direction: column; justify-content: center; height: 100%; max-width: 440px; margin: 0 auto; width: 100%; padding: 20px 0; }
-.status-card { background: #1e293b; padding: 28px 20px; border-radius: 18px; text-align: center; margin-bottom: 26px; }
+
+/* Рабочий */
+.worker-body { display: flex; flex-direction: column; justify-content: center; height: 100%; max-width: 440px; margin: 0 auto; width: 100%; }
+.status-card { background: #1e293b; padding: 28px 20px; border-radius: 18px; text-align: center; margin-bottom: 24px; }
 .status-label { color: #94a3b8; font-size: 13px; margin-bottom: 8px; }
-.status-value { font-size: 24px; font-weight: 900; }
+.status-value { font-size: 23px; font-weight: 900; }
 .status-value.on { color: #22c55e; }
 .status-value.off { color: #f87171; }
 .shift-time { color: #cbd5e1; font-size: 14px; margin-top: 10px; }
-.action-btn { padding: 24px; border-radius: 16px; text-align: center; border: none; color: #fff; cursor: pointer; width: 100%; font-weight: 900; }
+.action-btn { padding: 22px; border-radius: 16px; text-align: center; border: none; color: #fff; cursor: pointer; width: 100%; font-weight: 900; }
 .action-btn.start { background: #22c55e; }
 .action-btn.end { background: #ef4444; }
-.action-btn-title { font-size: 20px; }
+.action-btn-title { font-size: 19px; }
 .action-btn-sub { font-size: 13px; opacity: 0.9; margin-top: 4px; font-weight: 500; }
-.section { margin-bottom: 24px; }
-.section-title { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+
+/* Кабинет */
+.section { margin-bottom: 22px; }
+.section-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
 .section-title.pending { color: #f59e0b; }
 .section-title.on-shift { color: #22c55e; }
 .section-title.done { color: #94a3b8; }
-.card { background: #1e293b; padding: 16px; border-radius: 12px; margin-bottom: 10px; }
-.card.done { opacity: 0.75; }
-.card-name { color: #fff; font-size: 16px; font-weight: 700; }
-.card-sub { color: #94a3b8; font-size: 13px; margin-top: 4px; }
-.card-late { color: #f59e0b; font-weight: bold; margin-top: 4px; font-size: 13px; }
+.card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; }
+.card.done { opacity: 0.78; }
+.card-name { color: #fff; font-size: 15px; font-weight: 700; }
+.card-sub { color: #94a3b8; font-size: 13px; margin-top: 3px; }
+.card-late { color: #f59e0b; font-weight: 700; margin-top: 4px; font-size: 13px; }
 .card-row { display: flex; align-items: center; }
-.avatar { width: 56px; height: 56px; border-radius: 28px; background: #334155; margin-right: 14px; object-fit: cover; flex-shrink: 0; }
+.avatar { width: 52px; height: 52px; border-radius: 26px; background: #334155; margin-right: 12px; object-fit: cover; flex-shrink: 0; cursor: pointer; }
 .avatar-col { flex: 1; min-width: 0; }
 .btn-approve { background: #22c55e; color: #fff; padding: 10px; border: none; border-radius: 8px; margin-top: 10px; width: 100%; font-weight: 700; cursor: pointer; }
+.btn-delete { background: #7f1d1d; color: #fecaca; padding: 8px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
 .empty-text { color: #64748b; font-style: italic; text-align: center; padding: 14px; }
+
+/* Отчёты */
+.filter-box { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 16px; }
+.filter-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.filter-row:last-child { margin-bottom: 0; }
+.filter-input { flex: 1; background: #0f172a; color: #fff; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; font-size: 14px; outline: none; }
+.filter-input:focus { border-color: #22d3ee; }
+.filter-btn { padding: 10px 14px; border: none; border-radius: 8px; background: #22d3ee; color: #0f172a; font-weight: 700; cursor: pointer; font-size: 13px; }
+.quick-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.quick-btn { padding: 6px 12px; background: #334155; color: #cbd5e1; border: none; border-radius: 16px; font-size: 12px; cursor: pointer; }
+.quick-btn.active { background: #22d3ee; color: #0f172a; font-weight: 700; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; }
+.summary-info { flex: 1; min-width: 0; }
+.summary-name { color: #fff; font-size: 15px; font-weight: 700; }
+.summary-sub { color: #94a3b8; font-size: 12px; margin-top: 3px; }
+.summary-stat { text-align: right; flex-shrink: 0; margin-left: 10px; }
+.summary-hours { color: #22d3ee; font-size: 20px; font-weight: 900; }
+.summary-shifts { color: #94a3b8; font-size: 11px; }
+.export-btn { background: #16a34a; color: #fff; padding: 12px; border: none; border-radius: 10px; margin-bottom: 14px; width: 100%; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+/* Ожидание одобрения */
 .pending-box { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 30px; text-align: center; max-width: 400px; margin: 0 auto; }
 .pending-icon { font-size: 60px; margin-bottom: 20px; }
 .pending-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
 .pending-sub { color: #94a3b8; font-size: 15px; line-height: 1.4; margin-bottom: 26px; }
+
+/* Камера */
 .camera-screen { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; flex-direction: column; }
 #video { flex: 1; width: 100%; object-fit: cover; background: #000; }
 .cam-top { position: absolute; top: calc(20px + env(safe-area-inset-top)); left: 20px; z-index: 10; }
@@ -67,6 +103,12 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .cam-hint { background: rgba(0,0,0,0.65); color: #fff; padding: 6px 14px; border-radius: 12px; margin-top: 14px; font-size: 13px; font-weight: 700; }
 .spinner { width: 28px; height: 28px; border: 3px solid #22d3ee; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Модальное фото */
+.photo-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.photo-modal img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
+.photo-modal-close { position: absolute; top: calc(20px + env(safe-area-inset-top)); right: 20px; background: #334155; color: #fff; border: none; width: 44px; height: 44px; border-radius: 22px; font-size: 18px; cursor: pointer; }
+
 #toast { position: fixed; top: calc(20px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; max-width: 90%; text-align: center; }
 #toast.show { display: block; }
 #toast.success { border-left: 4px solid #22c55e; }
@@ -81,7 +123,7 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 const API_URL = 'https://smena-2e16.onrender.com';
 const app = document.getElementById('app');
 const toast = document.getElementById('toast');
-let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null };
+let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null };
 let isLoginMode = true;
 
 function showToast(msg, type = 'success') {
@@ -110,14 +152,17 @@ function saveAuth(token, user) {
 function logout() {
   localStorage.removeItem('smena_token');
   localStorage.removeItem('smena_user');
-  state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null };
+  state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null };
+  clearInterval(window.bossInterval);
   renderAuth();
 }
 
-function fmtTime(d) {
-  if (!d) return '—';
-  return new Date(d).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-}
+function fmtTime(d) { if (!d) return '—'; return new Date(d).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
+function fmtDate(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }); }
+function fmtDateTime(d) { if (!d) return '—'; return fmtDate(d) + ' ' + fmtTime(d); }
+function todayISO() { const d = new Date(); return d.toISOString().split('T')[0]; }
+function daysAgoISO(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().split('T')[0]; }
+function monthStartISO() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().split('T')[0]; }
 
 async function loadMe() {
   try {
@@ -134,6 +179,27 @@ async function loadMe() {
 
 async function loadBoss() {
   try { state.bossData = await api('/api/boss/dashboard'); } catch (e) { console.log(e); }
+}
+
+async function loadReport() {
+  try {
+    const from = state.reportFrom || monthStartISO();
+    const to = state.reportTo || todayISO();
+    const q = `?from=${from}&to=${to}`;
+    const [summary, shifts] = await Promise.all([
+      api('/api/boss/report/summary' + q),
+      api('/api/boss/report/shifts' + q)
+    ]);
+    state.reportSummary = summary.summary;
+    state.reportShifts = shifts.shifts;
+    state.reportFrom = from;
+    state.reportTo = to;
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+async function loadWorkers() {
+  try { const data = await api('/api/boss/workers'); state.workers = data.workers; }
+  catch (e) { showToast(e.message, 'error'); }
 }
 
 function renderAuth() {
@@ -175,24 +241,212 @@ function renderWorker() {
   document.getElementById('shiftBtn').onclick = () => openCamera(onShift ? 'end' : 'start');
 }
 
+// ======== КАБИНЕТ РУКОВОДИТЕЛЯ ========
+
+async function switchBossTab(tab) {
+  state.bossTab = tab;
+  if (tab === 'report') {
+    if (!state.reportSummary) await loadReport();
+  } else if (tab === 'workers') {
+    if (!state.workers) await loadWorkers();
+  } else if (tab === 'today') {
+    await loadBoss();
+  }
+  renderBoss();
+}
+
 function renderBoss() {
-  const d = state.bossData || { onShift: [], done: [], pending: [] };
-  app.innerHTML = `<div class="header"><div><div class="greeting">👑 Руководитель</div><div class="header-name">${state.user.fullName}</div></div><button class="logout-btn" id="logoutBtn">Выход</button></div><div class="content">${d.pending.length ? `<div class="section"><div class="section-title pending">⚠️ Заявки на доступ (${d.pending.length})</div>${d.pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">🟢 Сейчас на смене (${d.onShift.length})</div>${d.onShift.length === 0 ? '<div class="empty-text">Сейчас никого на смене нет</div>' : d.onShift.map(s => `<div class="card"><div class="card-row">${s.start_photo ? `<img class="avatar" src="${API_URL}${s.start_photo}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div><div class="card-sub">Пришёл: ${fmtTime(s.start_time)}</div><div class="card-sub">📍 ${s.start_place || '—'}</div>${s.is_late ? '<div class="card-late">⏰ Опоздал</div>' : ''}</div></div></div>`).join('')}</div><div class="section"><div class="section-title done">🏁 Завершили смену (${d.done.length})</div>${d.done.length === 0 ? '<div class="empty-text">Пока никто не завершил</div>' : d.done.map(s => `<div class="card done"><div class="card-name">${s.full_name}</div><div class="card-sub">Время: ${fmtTime(s.start_time)} — ${fmtTime(s.end_time)}</div></div>`).join('')}</div></div>`;
+  const tabs = `
+    <div class="tabs">
+      <div class="tab ${state.bossTab==='today'?'active':''}" data-tab="today">🏠 Сегодня</div>
+      <div class="tab ${state.bossTab==='report'?'active':''}" data-tab="report">📊 Отчёты</div>
+      <div class="tab ${state.bossTab==='workers'?'active':''}" data-tab="workers">👥 Люди</div>
+    </div>`;
+  
+  let content = '';
+  if (state.bossTab === 'today') content = renderTodayTab();
+  else if (state.bossTab === 'report') content = renderReportTab();
+  else if (state.bossTab === 'workers') content = renderWorkersTab();
+
+  app.innerHTML = `<div class="header"><div><div class="greeting">👑 Руководитель</div><div class="header-name">${state.user.fullName}</div></div><button class="logout-btn" id="logoutBtn">Выход</button></div>${tabs}<div class="content">${content}</div>`;
+  
   document.getElementById('logoutBtn').onclick = logout;
+  document.querySelectorAll('.tab').forEach(t => { t.onclick = () => switchBossTab(t.dataset.tab); });
   document.querySelectorAll('.btn-approve').forEach(btn => { btn.onclick = () => approveWorker(btn.dataset.id); });
-  clearInterval(window.bossInterval);
-  window.bossInterval = setInterval(async () => { if (state.user?.role === 'boss' && !state.cameraAction) { await loadBoss(); if (state.user?.role === 'boss') renderBoss(); } }, 15000);
+  document.querySelectorAll('.btn-delete-worker').forEach(btn => { btn.onclick = () => deleteWorker(btn.dataset.id, btn.dataset.name); });
+  document.querySelectorAll('.avatar[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
+  document.querySelectorAll('.quick-btn').forEach(b => { b.onclick = () => quickRange(b.dataset.range); });
+  const btnApply = document.getElementById('applyReport');
+  if (btnApply) btnApply.onclick = applyReport;
+  const btnExport = document.getElementById('exportReport');
+  if (btnExport) btnExport.onclick = exportExcel;
+
+  if (state.bossTab === 'today') {
+    clearInterval(window.bossInterval);
+    window.bossInterval = setInterval(async () => {
+      if (state.user?.role === 'boss' && !state.cameraAction && state.bossTab === 'today') {
+        await loadBoss();
+        if (state.user?.role === 'boss' && state.bossTab === 'today') renderBoss();
+      }
+    }, 20000);
+  } else {
+    clearInterval(window.bossInterval);
+  }
+}
+
+function renderTodayTab() {
+  const d = state.bossData || { onShift: [], done: [], pending: [] };
+  return `${d.pending.length ? `<div class="section"><div class="section-title pending">⚠️ Заявки на доступ (${d.pending.length})</div>${d.pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">🟢 Сейчас на смене (${d.onShift.length})</div>${d.onShift.length === 0 ? '<div class="empty-text">Сейчас никого на смене нет</div>' : d.onShift.map(s => `<div class="card"><div class="card-row">${s.start_photo ? `<img class="avatar" src="${API_URL}${s.start_photo}" data-photo="${API_URL}${s.start_photo}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div><div class="card-sub">Пришёл: ${fmtTime(s.start_time)}</div><div class="card-sub">📍 ${s.start_place || '—'}</div>${s.is_late ? '<div class="card-late">⏰ Опоздал</div>' : ''}</div></div></div>`).join('')}</div><div class="section"><div class="section-title done">🏁 Завершили смену (${d.done.length})</div>${d.done.length === 0 ? '<div class="empty-text">Пока никто не завершил</div>' : d.done.map(s => `<div class="card done"><div class="card-row">${s.start_photo ? `<img class="avatar" src="${API_URL}${s.start_photo}" data-photo="${API_URL}${s.start_photo}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div><div class="card-sub">Время: ${fmtTime(s.start_time)} — ${fmtTime(s.end_time)}</div></div></div></div>`).join('')}</div>`;
+}
+
+function renderReportTab() {
+  const from = state.reportFrom || monthStartISO();
+  const to = state.reportTo || todayISO();
+  const activeRange = getActiveRange(from, to);
+  const summary = state.reportSummary || [];
+  const totalHours = summary.reduce((sum, r) => sum + parseFloat(r.total_hours || 0), 0);
+  const totalShifts = summary.reduce((sum, r) => sum + parseInt(r.completed_shifts || 0), 0);
+  const totalLate = summary.reduce((sum, r) => sum + parseInt(r.late_count || 0), 0);
+
+  return `
+    <div class="filter-box">
+      <div class="quick-buttons" style="margin-bottom: 10px;">
+        <button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button>
+        <button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button>
+        <button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button>
+      </div>
+      <div class="filter-row">
+        <input type="date" class="filter-input" id="dateFrom" value="${from}">
+        <input type="date" class="filter-input" id="dateTo" value="${to}">
+        <button class="filter-btn" id="applyReport">OK</button>
+      </div>
+    </div>
+    
+    <div class="summary-row" style="background: linear-gradient(90deg, #065f46, #1e293b); border-left: 4px solid #22c55e;">
+      <div class="summary-info">
+        <div class="summary-name">📈 Итого за период</div>
+        <div class="summary-sub">${totalShifts} смен, опозданий: ${totalLate}</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-hours">${totalHours.toFixed(1)}</div>
+        <div class="summary-shifts">часов</div>
+      </div>
+    </div>
+    
+    <button class="export-btn" id="exportReport">📥 Скачать Excel (CSV)</button>
+    
+    <div class="section">
+      <div class="section-title">👥 По сотрудникам</div>
+      ${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : summary.map(r => `
+        <div class="summary-row">
+          <div class="summary-info">
+            <div class="summary-name">${r.full_name}</div>
+            <div class="summary-sub">${r.completed_shifts} смен${r.late_count > 0 ? ' · ⏰ опозданий: ' + r.late_count : ''}${r.open_shifts > 0 ? ' · 🟢 на смене' : ''}</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-hours">${parseFloat(r.total_hours).toFixed(1)}</div>
+            <div class="summary-shifts">часов</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderWorkersTab() {
+  const w = state.workers || [];
+  const approved = w.filter(x => x.approved);
+  const pending = w.filter(x => !x.approved);
+  return `
+    ${pending.length ? `<div class="section"><div class="section-title pending">⚠️ Ждут одобрения (${pending.length})</div>${pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить заявку</button></div>`).join('')}</div>` : ''}
+    <div class="section">
+      <div class="section-title on-shift">✅ Активные (${approved.length})</div>
+      ${approved.length === 0 ? '<div class="empty-text">Пока нет одобренных</div>' : approved.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить сотрудника</button></div>`).join('')}
+    </div>
+  `;
+}
+
+function getActiveRange(from, to) {
+  if (from === todayISO() && to === todayISO()) return 'today';
+  if (from === daysAgoISO(6) && to === todayISO()) return 'week';
+  if (from === monthStartISO() && to === todayISO()) return 'month';
+  return '';
+}
+
+async function quickRange(range) {
+  if (range === 'today') { state.reportFrom = todayISO(); state.reportTo = todayISO(); }
+  else if (range === 'week') { state.reportFrom = daysAgoISO(6); state.reportTo = todayISO(); }
+  else if (range === 'month') { state.reportFrom = monthStartISO(); state.reportTo = todayISO(); }
+  state.reportSummary = null;
+  await loadReport();
+  renderBoss();
+}
+
+async function applyReport() {
+  state.reportFrom = document.getElementById('dateFrom').value;
+  state.reportTo = document.getElementById('dateTo').value;
+  state.reportSummary = null;
+  await loadReport();
+  renderBoss();
+}
+
+function exportExcel() {
+  const shifts = state.reportShifts || [];
+  if (!shifts.length) return showToast('Нет данных для экспорта', 'error');
+  let csv = 'Сотрудник;Телефон;Дата;Приход;Уход;Часы;Место прихода;Опоздание\n';
+  shifts.forEach(s => {
+    const hours = s.end_time ? ((new Date(s.end_time) - new Date(s.start_time)) / 3600000).toFixed(1) : '';
+    csv += [
+      s.full_name,
+      s.phone,
+      fmtDate(s.start_time),
+      fmtTime(s.start_time),
+      s.end_time ? fmtTime(s.end_time) : 'на смене',
+      hours,
+      s.start_place || '',
+      s.is_late ? 'да' : ''
+    ].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
+  });
+  const bom = '\ufeff';
+  const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `smena_${state.reportFrom}_${state.reportTo}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Файл скачан ✅');
 }
 
 async function approveWorker(id) {
   try {
     await api(`/api/boss/workers/${id}/approve`, { method: 'POST' });
     showToast('Рабочий одобрен ✅');
-    await loadBoss();
+    if (state.bossTab === 'today') { await loadBoss(); }
+    else if (state.bossTab === 'workers') { await loadWorkers(); }
     renderBoss();
   } catch (e) { showToast(e.message, 'error'); }
 }
 
+async function deleteWorker(id, name) {
+  if (!confirm(`Удалить сотрудника "${name}"?\n\nВсе его смены тоже будут удалены.`)) return;
+  try {
+    await api(`/api/boss/workers/${id}`, { method: 'DELETE' });
+    showToast('Удалён ✅');
+    await loadWorkers();
+    renderBoss();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+function openPhoto(url) {
+  const modal = document.createElement('div');
+  modal.className = 'photo-modal';
+  modal.innerHTML = `<button class="photo-modal-close">✕</button><img src="${url}">`;
+  modal.onclick = () => modal.remove();
+  document.body.appendChild(modal);
+}
+
+// ======== КАМЕРА ========
 async function openCamera(action) {
   state.cameraAction = action;
   app.innerHTML = `<div class="camera-screen"><video id="video" autoplay playsinline muted></video><div class="cam-top"><button class="cam-cancel" id="cancelBtn">✕ Отмена</button></div><div class="cam-bottom"><button class="capture-btn" id="captureBtn"><div class="capture-inner"></div></button><div class="cam-hint" id="hint">Нажмите для селфи</div></div></div>`;
@@ -213,60 +467,22 @@ function closeCamera() {
   render();
 }
 
-Понял — значит нужно обновить код. Исправим прямо на GitHub (чтобы облако подхватило новую версию за пару минут). Я переделал логику: теперь приложение **сначала спрашивает геопозицию**, и Safari точно покажет окошко разрешения.
-
----
-
-## Шаг 1. Открываем index.html на GitHub
-
-1. Откройте: **[github.com/Atom774/smena-web/blob/main/index.html](https://github.com/Atom774/smena-web/blob/main/index.html)**
-2. Справа над кодом нажмите иконку **карандаша** ✏️ *(Edit this file)*
-
----
-
-## Шаг 2. Находим нужный блок
-
-Нажмите **`Ctrl + F`** (в редакторе GitHub) → введите:
-```
-async function capturePhoto
-```
-Нажмите Enter — редактор прокрутит к нужной строке.
-
----
-
-## Шаг 3. Заменяем функцию
-
-Вы увидите функцию, которая начинается так:
-```javascript
-async function capturePhoto() {
-  const btn = document.getElementById('captureBtn');
-  const hint = document.getElementById('hint');
-  btn.disabled = true;
-  ...
-}
-```
-
-**Выделите** её полностью — от `async function capturePhoto() {` до закрывающей `}` (всего ~25 строк). И **замените** на вот эту улучшенную версию:
-
-```javascript
 async function capturePhoto() {
   const btn = document.getElementById('captureBtn');
   const hint = document.getElementById('hint');
   btn.disabled = true;
   hint.textContent = '📍 Определение геопозиции...';
-  
   let pos;
   try {
     pos = await new Promise((resolve, reject) => {
       if (!navigator.geolocation) return reject(new Error('Геопозиция не поддерживается браузером'));
-      const timer = setTimeout(() => reject(new Error('Геопозиция не определилась за 20 сек. Проверьте, включён ли GPS/геолокация в настройках')), 20000);
+      const timer = setTimeout(() => reject(new Error('Геопозиция не определилась. Отключите VPN и проверьте GPS')), 20000);
       navigator.geolocation.getCurrentPosition(
         (p) => { clearTimeout(timer); resolve(p); },
         (err) => {
           clearTimeout(timer);
-          if (err.code === 1) reject(new Error('Разрешите геопозицию: Настройки → Safari → Геопозиция → Разрешить'));
-          else if (err.code === 2) reject(new Error('Нет сигнала GPS. Выйдите на улицу или подождите'));
-          else if (err.code === 3) reject(new Error('Геопозиция слишком долго определяется'));
+          if (err.code === 1) reject(new Error('Разрешите геопозицию в настройках Safari'));
+          else if (err.code === 2) reject(new Error('Нет сигнала GPS. Отключите VPN'));
           else reject(new Error('Ошибка геопозиции: ' + err.message));
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
@@ -278,7 +494,6 @@ async function capturePhoto() {
     hint.textContent = 'Нажмите для селфи';
     return;
   }
-
   hint.textContent = '📤 Отправка на сервер...';
   try {
     const video = document.getElementById('video');
@@ -298,73 +513,6 @@ async function capturePhoto() {
     await loadMe();
   } catch (e) {
     showToast(e.message || 'Ошибка отправки', 'error');
-    btn.disabled = false;
-    hint.textContent = 'Нажмите для селфи';
-  }
-}
-```
-
----
-
-## Шаг 4. Сохраняем
-
-1. Прокрутите страницу вниз до блока **«Commit changes»**
-2. Можно ничего не писать — просто нажмите зелёную кнопку **«Commit changes»** → во всплывающем окне ещё раз **«Commit changes»**
-
----
-
-## Шаг 5. Render сам пересоберёт сайт
-
-Через 30–60 секунд Render обновит сайт. Можно это проверить в [dashboard.render.com](https://dashboard.render.com) → **smena-app** → вкладка **Events** — там появится новый deploy.
-
----
-
-## Шаг 6. Чистим кэш Safari на iPhone (обязательно!)
-
-Safari **очень любит** показывать старую версию сайта. Почистим:
-
-1. **Настройки → Safari → Очистить историю и данные**
-2. Подтвердить
-
-Или проще — **полностью закрыть** Safari (смахнуть вверх и убрать карточку) и открыть снова.
-
----
-
-## Шаг 7. Главная проверка 🎯
-
-1. Откройте Safari → `https://smena-app.onrender.com`
-2. Войдите → **«📸 НАЧАТЬ СМЕНУ»** → откроется камера
-3. Нажмите белый круг → теперь **текст подсказки покажет**, что именно делает приложение:
-   - *«📍 Определение геопозиции...»* → если GPS отключён, вы увидите **понятное сообщение** что именно сделать
-   - *«📤 Отправка на сервер...»* → геопозиция получена, идёт отправка
-   - **«🟢 Смена открыта!»** → ✅ всё сработало!
-
----
-
-### Напишите мне:
-1. Какое **точно сообщение** теперь показывает приложение после нажатия кнопки?
-2. **Появилось ли** окошко Safari сверху с вопросом о геопозиции?
-
-По этим двум ответам сразу найдём оставшуюся причину и закроем вопрос! 🚀
-    const pos = await new Promise((resolve, reject) => { navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }); });
-    hint.textContent = 'Отправка на сервер...';
-    const video = document.getElementById('video');
-    const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    canvas.getContext('2d').drawImage(video, 0, 0);
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.5));
-    const formData = new FormData();
-    formData.append('photo', blob, 'shift.jpg');
-    formData.append('lat', String(pos.coords.latitude));
-    formData.append('lon', String(pos.coords.longitude));
-    const endpoint = state.cameraAction === 'start' ? '/api/shifts/start' : '/api/shifts/end';
-    await api(endpoint, { method: 'POST', body: formData });
-    showToast(state.cameraAction === 'start' ? '🟢 Смена открыта!' : '🔴 Смена завершена!');
-    closeCamera();
-    await loadMe();
-  } catch (e) {
-    showToast(e.message || 'Ошибка геопозиции', 'error');
     btn.disabled = false;
     hint.textContent = 'Нажмите для селфи';
   }
