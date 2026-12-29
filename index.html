@@ -15,10 +15,13 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #fff; }
 #app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-.header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; padding-top: calc(14px + env(safe-area-inset-top)); border-bottom: 1px solid #1e293b; background: #0f172a; z-index: 5; flex-shrink: 0; }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; padding-top: calc(14px + env(safe-area-inset-top)); border-bottom: 1px solid #1e293b; background: #0f172a; z-index: 5; flex-shrink: 0; gap: 10px; }
+.header-left { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.back-btn { background: #334155; color: #fff; border: none; width: 36px; height: 36px; border-radius: 10px; font-size: 20px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.back-btn:active { background: #475569; }
 .greeting { color: #94a3b8; font-size: 12px; }
 .header-name { color: #fff; font-size: 16px; font-weight: 700; margin-top: 2px; }
-.logout-btn { background: #334155; color: #cbd5e1; padding: 7px 12px; border: none; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.logout-btn { background: #334155; color: #cbd5e1; padding: 7px 12px; border: none; border-radius: 8px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
 .content { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 .tabs { display: flex; background: #0f172a; border-bottom: 1px solid #1e293b; flex-shrink: 0; overflow-x: auto; }
 .tab { flex: 1; min-width: 80px; padding: 13px 8px; text-align: center; color: #64748b; font-size: 12px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
@@ -45,6 +48,7 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .section-title.pending { color: #f59e0b; }
 .section-title.on-shift { color: #22c55e; }
 .section-title.done { color: #94a3b8; }
+.day-title { font-size: 13px; color: #94a3b8; font-weight: 700; margin: 18px 0 8px 2px; text-transform: uppercase; letter-spacing: 0.5px; }
 .card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; position: relative; }
 .card.done { opacity: 0.78; }
 .card-name { color: #fff; font-size: 15px; font-weight: 700; }
@@ -70,7 +74,10 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .quick-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
 .quick-btn { padding: 6px 12px; background: #334155; color: #cbd5e1; border: none; border-radius: 16px; font-size: 12px; cursor: pointer; }
 .quick-btn.active { background: #22d3ee; color: #0f172a; font-weight: 700; }
-.summary-row { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; transition: all 0.15s; }
+.summary-row:active { background: #334155; transform: scale(0.98); }
+.summary-row.no-click { cursor: default; }
+.summary-row.no-click:active { background: #1e293b; transform: none; }
 .summary-info { flex: 1; min-width: 0; }
 .summary-name { color: #fff; font-size: 15px; font-weight: 700; }
 .summary-sub { color: #94a3b8; font-size: 12px; margin-top: 3px; }
@@ -79,6 +86,7 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .summary-shifts { color: #94a3b8; font-size: 11px; }
 .summary-salary { color: #22c55e; font-size: 15px; font-weight: 700; margin-top: 2px; }
 .summary-salary-empty { color: #64748b; font-size: 11px; margin-top: 2px; font-style: italic; }
+.summary-arrow { color: #64748b; font-size: 18px; margin-left: 10px; }
 .export-btn { background: #16a34a; color: #fff; padding: 12px; border: none; border-radius: 10px; margin-bottom: 14px; width: 100%; font-weight: 700; cursor: pointer; font-size: 14px; }
 .settings-form { max-width: 440px; margin: 0 auto; }
 .field-label { color: #94a3b8; font-size: 13px; font-weight: 600; margin-bottom: 6px; margin-top: 14px; display: block; }
@@ -92,6 +100,26 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .info-card-title { color: #fff; font-weight: 700; margin-bottom: 4px; }
 .info-card-sub { color: #94a3b8; font-size: 13px; line-height: 1.4; }
 .worker-rate { color: #22c55e; font-size: 13px; font-weight: 700; margin-top: 4px; }
+.person-head { background: linear-gradient(135deg, #1e3a8a, #0f172a); padding: 18px; border-radius: 16px; margin-bottom: 18px; border: 1px solid rgba(56,189,248,0.2); }
+.person-name { color: #fff; font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+.person-phone { color: #94a3b8; font-size: 13px; }
+.person-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+.person-stat { background: rgba(15, 23, 42, 0.5); padding: 10px; border-radius: 10px; text-align: center; }
+.person-stat-value { color: #22d3ee; font-size: 18px; font-weight: 900; }
+.person-stat-label { color: #94a3b8; font-size: 10px; margin-top: 2px; text-transform: uppercase; }
+.person-salary-big { background: linear-gradient(90deg, #065f46, #047857); padding: 14px; border-radius: 12px; margin-top: 12px; text-align: center; }
+.person-salary-big-label { color: #d1fae5; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.person-salary-big-value { color: #fff; font-size: 24px; font-weight: 900; margin-top: 4px; }
+.shift-card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; }
+.shift-card-top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.shift-photos { display: flex; gap: 6px; }
+.shift-photo { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: #334155; cursor: pointer; }
+.shift-time-block { flex: 1; min-width: 0; }
+.shift-time-main { color: #fff; font-size: 15px; font-weight: 700; }
+.shift-place { color: #94a3b8; font-size: 12px; margin-top: 2px; }
+.shift-bottom-info { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #334155; margin-bottom: 10px; }
+.shift-hours-info { color: #22d3ee; font-weight: 700; font-size: 14px; }
+.shift-salary-info { color: #22c55e; font-weight: 700; font-size: 14px; }
 .pending-box { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 30px; text-align: center; max-width: 400px; margin: 0 auto; }
 .pending-icon { font-size: 60px; margin-bottom: 20px; }
 .pending-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
@@ -151,7 +179,7 @@ const API_URL = 'https://smena-2e16.onrender.com';
 const LOGO_URL = '/logo.png';
 const app = document.getElementById('app');
 const toast = document.getElementById('toast');
-let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null };
+let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null, personView: null };
 let isLoginMode = true;
 
 function showToast(msg, type = 'success') {
@@ -180,13 +208,14 @@ function saveAuth(token, user) {
 function logout() {
   localStorage.removeItem('smena_token');
   localStorage.removeItem('smena_user');
-  state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null };
+  state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null, personView: null };
   clearInterval(window.bossInterval);
   renderAuth();
 }
 
 function fmtTime(d) { if (!d) return '—'; return new Date(d).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
 function fmtDate(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }); }
+function fmtDateLong(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }); }
 function fmtMoney(n) { if (n === null || n === undefined || isNaN(n)) return '—'; return Math.round(parseFloat(n)).toLocaleString('ru-RU') + ' ₽'; }
 function todayISO() { const d = new Date(); return d.toISOString().split('T')[0]; }
 function daysAgoISO(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().split('T')[0]; }
@@ -198,7 +227,7 @@ function photoSrc(p) {
   return API_URL + p;
 }
 
-function openMap(lat, lon, name) {
+function openMap(lat, lon) {
   if (!lat || !lon) { showToast('Координаты не записаны', 'error'); return; }
   const url = `https://yandex.ru/maps/?pt=${lon},${lat}&z=17&l=map&whatshere%5Bpoint%5D=${lon}%2C${lat}&whatshere%5Bzoom%5D=17`;
   window.open(url, '_blank');
@@ -308,13 +337,14 @@ function renderPending() {
 
 function renderWorker() {
   const onShift = !!state.openShift;
-  app.innerHTML = `<div class="header"><div><div class="greeting">👷 Сотрудник</div><div class="header-name">${state.user.fullName}</div></div><button class="logout-btn" id="logoutBtn">Выход</button></div><div class="content"><div class="worker-body"><div class="status-card"><div class="status-label">Текущий статус:</div><div class="status-value ${onShift ? 'on' : 'off'}">${onShift ? '🟢 ВЫ НА СМЕНЕ' : '🔴 НЕ НА СМЕНЕ'}</div>${onShift ? `<div class="shift-time">Начало: ${fmtTime(state.openShift.start_time)}</div>` : ''}</div><button class="action-btn ${onShift ? 'end' : 'start'}" id="shiftBtn"><div class="action-btn-title">${onShift ? '🚪 ЗАКОНЧИТЬ СМЕНУ' : '📸 НАЧАТЬ СМЕНУ'}</div><div class="action-btn-sub">${onShift ? 'Зафиксировать уход' : 'Сделать фото и отметиться'}</div></button></div></div>`;
+  app.innerHTML = `<div class="header"><div class="header-left"><div><div class="greeting">👷 Сотрудник</div><div class="header-name">${state.user.fullName}</div></div></div><button class="logout-btn" id="logoutBtn">Выход</button></div><div class="content"><div class="worker-body"><div class="status-card"><div class="status-label">Текущий статус:</div><div class="status-value ${onShift ? 'on' : 'off'}">${onShift ? '🟢 ВЫ НА СМЕНЕ' : '🔴 НЕ НА СМЕНЕ'}</div>${onShift ? `<div class="shift-time">Начало: ${fmtTime(state.openShift.start_time)}</div>` : ''}</div><button class="action-btn ${onShift ? 'end' : 'start'}" id="shiftBtn"><div class="action-btn-title">${onShift ? '🚪 ЗАКОНЧИТЬ СМЕНУ' : '📸 НАЧАТЬ СМЕНУ'}</div><div class="action-btn-sub">${onShift ? 'Зафиксировать уход' : 'Сделать фото и отметиться'}</div></button></div></div>`;
   document.getElementById('logoutBtn').onclick = logout;
   document.getElementById('shiftBtn').onclick = () => openCamera(onShift ? 'end' : 'start');
 }
 
 async function switchBossTab(tab) {
   state.bossTab = tab;
+  state.personView = null;
   if (tab === 'report') { if (!state.reportSummary) await loadReport(); }
   else if (tab === 'workers') { await loadWorkers(); if (!state.settings) await loadSettings(); }
   else if (tab === 'settings') { if (!state.settings) await loadSettings(); }
@@ -323,22 +353,29 @@ async function switchBossTab(tab) {
 }
 
 function renderBoss() {
+  // Если открыта история сотрудника — показываем её, а не вкладки
+  if (state.personView) {
+    renderPersonView();
+    return;
+  }
   const tabs = `<div class="tabs"><div class="tab ${state.bossTab==='today'?'active':''}" data-tab="today">🏠 Сегодня</div><div class="tab ${state.bossTab==='report'?'active':''}" data-tab="report">📊 Отчёты</div><div class="tab ${state.bossTab==='workers'?'active':''}" data-tab="workers">👥 Люди</div><div class="tab ${state.bossTab==='settings'?'active':''}" data-tab="settings">⚙️ Настройки</div></div>`;
   let content = '';
   if (state.bossTab === 'today') content = renderTodayTab();
   else if (state.bossTab === 'report') content = renderReportTab();
   else if (state.bossTab === 'workers') content = renderWorkersTab();
   else if (state.bossTab === 'settings') content = renderSettingsTab();
-  app.innerHTML = `<div class="header"><div><div class="greeting">👑 Руководитель</div><div class="header-name">${state.user.fullName}</div></div><button class="logout-btn" id="logoutBtn">Выход</button></div>${tabs}<div class="content">${content}</div>`;
+  app.innerHTML = `<div class="header"><div class="header-left"><div><div class="greeting">👑 Руководитель</div><div class="header-name">${state.user.fullName}</div></div></div><button class="logout-btn" id="logoutBtn">Выход</button></div>${tabs}<div class="content">${content}</div>`;
   document.getElementById('logoutBtn').onclick = logout;
   document.querySelectorAll('.tab').forEach(t => { t.onclick = () => switchBossTab(t.dataset.tab); });
   document.querySelectorAll('.btn-approve').forEach(btn => { btn.onclick = () => approveWorker(btn.dataset.id); });
   document.querySelectorAll('.btn-delete-worker').forEach(btn => { btn.onclick = () => deleteWorker(btn.dataset.id, btn.dataset.name); });
   document.querySelectorAll('.btn-rate').forEach(btn => { btn.onclick = () => setRate(btn.dataset.id, btn.dataset.name, btn.dataset.current); });
-  document.querySelectorAll('.btn-map').forEach(btn => { btn.onclick = () => openMap(btn.dataset.lat, btn.dataset.lon, btn.dataset.name); });
+  document.querySelectorAll('.btn-map').forEach(btn => { btn.onclick = () => openMap(btn.dataset.lat, btn.dataset.lon); });
   document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
   document.querySelectorAll('.avatar[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
+  document.querySelectorAll('.shift-photo[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
   document.querySelectorAll('.quick-btn').forEach(b => { b.onclick = () => quickRange(b.dataset.range); });
+  document.querySelectorAll('.person-click').forEach(r => { r.onclick = () => openPersonView(r.dataset.id, r.dataset.name, r.dataset.phone, r.dataset.rate); });
   const btnApply = document.getElementById('applyReport');
   if (btnApply) btnApply.onclick = applyReport;
   const btnExport = document.getElementById('exportReport');
@@ -350,7 +387,7 @@ function renderBoss() {
   if (state.bossTab === 'today') {
     clearInterval(window.bossInterval);
     window.bossInterval = setInterval(async () => {
-      if (state.user?.role === 'boss' && !state.cameraAction && state.bossTab === 'today') {
+      if (state.user?.role === 'boss' && !state.cameraAction && state.bossTab === 'today' && !state.personView) {
         await loadBoss();
         if (state.user?.role === 'boss' && state.bossTab === 'today') renderBoss();
       }
@@ -365,10 +402,9 @@ function renderTodayTab() {
   const renderCard = (s, isDone) => {
     const info = `${s.full_name}, ${fmtDate(s.start_time)} ${fmtTime(s.start_time)}${s.end_time ? ' - ' + fmtTime(s.end_time) : ''}`;
     const safeInfo = info.replace(/"/g, '&quot;');
-    const safeName = (s.full_name || '').replace(/"/g, '&quot;');
     const lat = isDone && s.end_lat ? s.end_lat : s.start_lat;
     const lon = isDone && s.end_lon ? s.end_lon : s.start_lon;
-    const mapBtn = (lat && lon) ? `<button class="btn-card-action btn-map" data-lat="${lat}" data-lon="${lon}" data-name="${safeName}">🗺 На карте</button>` : '';
+    const mapBtn = (lat && lon) ? `<button class="btn-card-action btn-map" data-lat="${lat}" data-lon="${lon}">🗺 На карте</button>` : '';
     const delBtn = `<button class="btn-card-action danger btn-del-shift" data-id="${s.id}" data-info="${safeInfo}">🗑 Удалить</button>`;
     return `<div class="card${isDone ? ' done' : ''}"><div class="card-row">${s.start_photo ? `<img class="avatar" src="${photoSrc(s.start_photo)}" data-photo="${photoSrc(s.start_photo)}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div>${isDone ? `<div class="card-sub">Время: ${fmtTime(s.start_time)} — ${fmtTime(s.end_time)}</div><div class="card-sub">📍 ${s.end_place || s.start_place || '—'}</div>` : `<div class="card-sub">Пришёл: ${fmtTime(s.start_time)}</div><div class="card-sub">📍 ${s.start_place || '—'}</div>${s.is_late ? '<div class="card-late">⏰ Опоздал</div>' : ''}`}</div></div><div class="card-actions">${mapBtn}${delBtn}</div></div>`;
   };
@@ -393,11 +429,12 @@ function renderReportTab() {
     const rate = getEffectiveRate(r.hourly_rate);
     return rate ? sum + parseFloat(r.total_hours) * rate : sum;
   }, 0);
-  return `<div class="filter-box"><div class="quick-buttons" style="margin-bottom: 10px;"><button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button><button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button><button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button></div><div class="filter-row"><input type="date" class="filter-input" id="dateFrom" value="${from}"><input type="date" class="filter-input" id="dateTo" value="${to}"><button class="filter-btn" id="applyReport">OK</button></div></div><div class="summary-row" style="background: linear-gradient(90deg, #065f46, #1e293b); border-left: 4px solid #22c55e;"><div class="summary-info"><div class="summary-name">📈 Итого за период</div><div class="summary-sub">${totalShifts} смен, опозданий: ${totalLate}</div>${totalSalary > 0 ? `<div class="summary-salary">💰 Всего к выплате: ${fmtMoney(totalSalary)}</div>` : ''}</div><div class="summary-stat"><div class="summary-hours">${totalHours.toFixed(1)}</div><div class="summary-shifts">часов</div></div></div><button class="export-btn" id="exportReport">📥 Скачать Excel (CSV)</button><div class="section"><div class="section-title">👥 По сотрудникам</div>${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : summary.map(r => {
+  return `<div class="filter-box"><div class="quick-buttons" style="margin-bottom: 10px;"><button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button><button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button><button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button></div><div class="filter-row"><input type="date" class="filter-input" id="dateFrom" value="${from}"><input type="date" class="filter-input" id="dateTo" value="${to}"><button class="filter-btn" id="applyReport">OK</button></div></div><div class="summary-row no-click" style="background: linear-gradient(90deg, #065f46, #1e293b); border-left: 4px solid #22c55e;"><div class="summary-info"><div class="summary-name">📈 Итого за период</div><div class="summary-sub">${totalShifts} смен, опозданий: ${totalLate}</div>${totalSalary > 0 ? `<div class="summary-salary">💰 Всего к выплате: ${fmtMoney(totalSalary)}</div>` : ''}</div><div class="summary-stat"><div class="summary-hours">${totalHours.toFixed(1)}</div><div class="summary-shifts">часов</div></div></div><button class="export-btn" id="exportReport">📥 Скачать Excel (CSV)</button><div class="section"><div class="section-title">👥 По сотрудникам (нажмите на имя для истории)</div>${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : summary.map(r => {
     const rate = getEffectiveRate(r.hourly_rate);
     const hours = parseFloat(r.total_hours);
     const salary = rate ? hours * rate : null;
-    return `<div class="summary-row"><div class="summary-info"><div class="summary-name">${r.full_name}</div><div class="summary-sub">${r.completed_shifts} смен${r.late_count > 0 ? ' · ⏰ опозданий: ' + r.late_count : ''}${r.open_shifts > 0 ? ' · 🟢 на смене' : ''}</div>${salary !== null ? `<div class="summary-salary">💰 ${fmtMoney(salary)}${rate ? ` (${rate} ₽/ч)` : ''}</div>` : '<div class="summary-salary-empty">Ставка не задана</div>'}</div><div class="summary-stat"><div class="summary-hours">${hours.toFixed(1)}</div><div class="summary-shifts">часов</div></div></div>`;
+    const safeName = (r.full_name || '').replace(/"/g, '&quot;');
+    return `<div class="summary-row person-click" data-id="${r.id}" data-name="${safeName}" data-phone="${r.phone || ''}" data-rate="${r.hourly_rate || ''}"><div class="summary-info"><div class="summary-name">${r.full_name}</div><div class="summary-sub">${r.completed_shifts} смен${r.late_count > 0 ? ' · ⏰ опозданий: ' + r.late_count : ''}${r.open_shifts > 0 ? ' · 🟢 на смене' : ''}</div>${salary !== null ? `<div class="summary-salary">💰 ${fmtMoney(salary)}${rate ? ` (${rate} ₽/ч)` : ''}</div>` : '<div class="summary-salary-empty">Ставка не задана</div>'}</div><div class="summary-stat"><div class="summary-hours">${hours.toFixed(1)}</div><div class="summary-shifts">часов</div></div><div class="summary-arrow">›</div></div>`;
   }).join('')}</div>`;
 }
 
@@ -419,6 +456,121 @@ function renderSettingsTab() {
   return `<div class="settings-form"><div class="info-card"><div class="info-card-title">⚙️ Настройки объекта</div><div class="info-card-sub">Эти параметры применяются ко всем сотрудникам. Если стоите сейчас на объекте — нажмите «Взять координаты с моего телефона» для автоматической настройки.</div></div><label class="field-label">🏗 Название объекта</label><input class="input" id="setSiteName" value="${s.site_name || ''}" placeholder="Например: Склад №1"><label class="field-label">📍 Координаты объекта (широта, долгота)</label><div class="field-row"><input class="input" id="setSiteLat" value="${s.site_lat || ''}" placeholder="Широта" inputmode="decimal"><input class="input" id="setSiteLon" value="${s.site_lon || ''}" placeholder="Долгота" inputmode="decimal"></div><button class="btn-geo" id="getGeoBtn">📍 Взять координаты с моего телефона</button><div class="field-hint">Нажмите эту кнопку, когда стоите прямо на объекте — координаты заполнятся автоматически</div><label class="field-label">📏 Радиус рабочей зоны (в метрах)</label><input class="input" id="setSiteRadius" value="${s.site_radius || 300}" placeholder="300" inputmode="numeric"><div class="field-hint">Рекомендуется от 100 до 500 м</div><label class="field-label">🕘 Время начала смены</label><input class="input" id="setShiftStart" value="${s.shift_start || '09:00'}" placeholder="09:00"><div class="field-hint">В формате ЧЧ:ММ. Пример: 08:30, 09:00, 10:00</div><label class="field-label">⏰ Допустимое опоздание (в минутах)</label><input class="input" id="setLateMinutes" value="${s.late_minutes || 10}" placeholder="10" inputmode="numeric"><div class="field-hint">После скольких минут от начала смены отметка считается опозданием</div><label class="field-label">💰 Ставка по умолчанию (₽/час)</label><input class="input" id="setDefaultRate" value="${s.default_rate || ''}" placeholder="350" inputmode="decimal"><div class="field-hint">Применяется ко всем сотрудникам, у кого не задана индивидуальная ставка. 0 = отключить расчёт зарплаты.</div><button class="btn-save" id="saveSettingsBtn">💾 Сохранить настройки</button></div>`;
 }
 
+// ====== ИСТОРИЯ СОТРУДНИКА ======
+
+function openPersonView(id, name, phone, rate) {
+  state.personView = { id, name, phone, rate: rate || null };
+  renderBoss();
+}
+
+function closePersonView() {
+  state.personView = null;
+  renderBoss();
+}
+
+function renderPersonView() {
+  const p = state.personView;
+  const shifts = (state.reportShifts || []).filter(s => s.user_id === p.id);
+  const completedShifts = shifts.filter(s => s.end_time);
+  const totalHours = completedShifts.reduce((sum, s) => sum + (new Date(s.end_time) - new Date(s.start_time)) / 3600000, 0);
+  const effRate = getEffectiveRate(p.rate);
+  const totalSalary = effRate ? totalHours * effRate : null;
+  const openCount = shifts.filter(s => !s.end_time).length;
+  const lateCount = shifts.filter(s => s.is_late).length;
+
+  // Группируем смены по дате
+  const byDate = {};
+  shifts.forEach(s => {
+    const key = fmtDate(s.start_time);
+    if (!byDate[key]) byDate[key] = { date: s.start_time, items: [] };
+    byDate[key].items.push(s);
+  });
+  const sortedDates = Object.keys(byDate).sort((a, b) => new Date(byDate[b].date) - new Date(byDate[a].date));
+
+  const periodText = `${fmtDate(state.reportFrom)} — ${fmtDate(state.reportTo)}`;
+
+  const shiftsHtml = sortedDates.length === 0 ? '<div class="empty-text">Нет смен за этот период</div>' : sortedDates.map(dk => {
+    const grp = byDate[dk];
+    const items = grp.items.sort((a, b) => new Date(b.start_time) - new Date(a.start_time));
+    const dayHtml = items.map(s => {
+      const hours = s.end_time ? (new Date(s.end_time) - new Date(s.start_time)) / 3600000 : 0;
+      const salary = effRate && hours ? hours * effRate : null;
+      const lat = s.end_lat || s.start_lat;
+      const lon = s.end_lon || s.start_lon;
+      const info = `${p.name}, ${fmtDate(s.start_time)} ${fmtTime(s.start_time)}${s.end_time ? ' - ' + fmtTime(s.end_time) : ''}`;
+      const safeInfo = info.replace(/"/g, '&quot;');
+      const mapBtn = (lat && lon) ? `<button class="btn-card-action btn-map" data-lat="${lat}" data-lon="${lon}">🗺 Карта</button>` : '';
+      const delBtn = `<button class="btn-card-action danger btn-del-shift" data-id="${s.id}" data-info="${safeInfo}">🗑 Удалить</button>`;
+      return `<div class="shift-card">
+        <div class="shift-card-top">
+          <div class="shift-photos">
+            ${s.start_photo ? `<img class="shift-photo" src="${photoSrc(s.start_photo)}" data-photo="${photoSrc(s.start_photo)}" title="Приход">` : '<div class="shift-photo"></div>'}
+            ${s.end_photo ? `<img class="shift-photo" src="${photoSrc(s.end_photo)}" data-photo="${photoSrc(s.end_photo)}" title="Уход">` : (s.end_time ? '<div class="shift-photo"></div>' : '')}
+          </div>
+          <div class="shift-time-block">
+            <div class="shift-time-main">${fmtTime(s.start_time)} → ${s.end_time ? fmtTime(s.end_time) : '🟢 на смене'}</div>
+            <div class="shift-place">📍 ${s.end_place || s.start_place || '—'}</div>
+            ${s.is_late ? '<div class="card-late" style="margin-top:4px;">⏰ Опоздал</div>' : ''}
+          </div>
+        </div>
+        ${s.end_time ? `<div class="shift-bottom-info">
+          <div class="shift-hours-info">⏱ ${hours.toFixed(1)} ч</div>
+          ${salary !== null ? `<div class="shift-salary-info">💰 ${fmtMoney(salary)}</div>` : '<div class="shift-salary-info" style="color:#64748b;">нет ставки</div>'}
+        </div>` : ''}
+        <div class="card-actions">${mapBtn}${delBtn}</div>
+      </div>`;
+    }).join('');
+    return `<div class="day-title">🗓 ${fmtDateLong(grp.date)}</div>${dayHtml}`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="header">
+      <div class="header-left">
+        <button class="back-btn" id="backBtn">←</button>
+        <div>
+          <div class="greeting">👤 История сотрудника</div>
+          <div class="header-name">${p.name}</div>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn">Выход</button>
+    </div>
+    <div class="content">
+      <div class="person-head">
+        <div class="person-name">${p.name}</div>
+        <div class="person-phone">📞 ${p.phone || '—'}${effRate ? ` · 💰 ${effRate} ₽/час` : ' · ставка не задана'}</div>
+        <div class="person-stats">
+          <div class="person-stat">
+            <div class="person-stat-value">${completedShifts.length}</div>
+            <div class="person-stat-label">Смен</div>
+          </div>
+          <div class="person-stat">
+            <div class="person-stat-value">${totalHours.toFixed(1)}</div>
+            <div class="person-stat-label">Часов</div>
+          </div>
+          <div class="person-stat">
+            <div class="person-stat-value" style="color:${lateCount>0?'#f59e0b':'#22c55e'}">${lateCount}</div>
+            <div class="person-stat-label">Опоздан.</div>
+          </div>
+        </div>
+        ${totalSalary !== null ? `<div class="person-salary-big">
+          <div class="person-salary-big-label">К выплате за период</div>
+          <div class="person-salary-big-value">${fmtMoney(totalSalary)}</div>
+        </div>` : ''}
+        <div style="color:#94a3b8;font-size:12px;margin-top:10px;text-align:center;">Период: ${periodText}</div>
+      </div>
+      <div class="section">
+        <div class="section-title">📋 Все смены</div>
+        ${shiftsHtml}
+      </div>
+    </div>`;
+
+  document.getElementById('backBtn').onclick = closePersonView;
+  document.getElementById('logoutBtn').onclick = logout;
+  document.querySelectorAll('.shift-photo[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
+  document.querySelectorAll('.btn-map').forEach(btn => { btn.onclick = () => openMap(btn.dataset.lat, btn.dataset.lon); });
+  document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
+}
+
 async function setRate(id, name, current) {
   const input = prompt(`Ставка для «${name}» (₽/час):\n\nВведите число (например 350). Оставьте пустым — будет использоваться ставка по умолчанию.`, current || '');
   if (input === null) return;
@@ -428,6 +580,7 @@ async function setRate(id, name, current) {
     await api(`/api/boss/workers/${id}/rate`, { method: 'POST', body: JSON.stringify({ rate }) });
     showToast(rate === null ? '✅ Индивидуальная ставка удалена' : `✅ Ставка ${rate} ₽/ч сохранена`);
     await loadWorkers();
+    state.reportSummary = null;
     renderBoss();
   } catch (e) { showToast(e.message, 'error'); }
 }
@@ -449,9 +602,7 @@ async function getCurrentGeo() {
     document.getElementById('setSiteLat').value = pos.coords.latitude.toFixed(6);
     document.getElementById('setSiteLon').value = pos.coords.longitude.toFixed(6);
     showToast('📍 Координаты получены! Не забудьте сохранить');
-  } catch (e) {
-    showToast(e.message, 'error');
-  }
+  } catch (e) { showToast(e.message, 'error'); }
   btn.disabled = false;
   btn.textContent = '📍 Взять координаты с моего телефона';
 }
@@ -548,8 +699,18 @@ async function deleteShift(id, info) {
   try {
     await api(`/api/boss/shifts/${id}`, { method: 'DELETE' });
     showToast('Смена удалена ✅');
-    if (state.bossTab === 'today') { await loadBoss(); }
-    renderBoss();
+    if (state.personView) {
+      state.reportSummary = null;
+      await loadReport();
+      renderBoss();
+    } else if (state.bossTab === 'today') {
+      await loadBoss();
+      renderBoss();
+    } else if (state.bossTab === 'report') {
+      state.reportSummary = null;
+      await loadReport();
+      renderBoss();
+    }
   } catch (e) { showToast(e.message, 'error'); }
 }
 
