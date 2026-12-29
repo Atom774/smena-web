@@ -55,6 +55,8 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .avatar-col { flex: 1; min-width: 0; }
 .btn-approve { background: #22c55e; color: #fff; padding: 10px; border: none; border-radius: 8px; margin-top: 10px; width: 100%; font-weight: 700; cursor: pointer; }
 .btn-delete-worker { background: #7f1d1d;.btn-del-shift { position: absolute; top: 8px; right: 8px; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); width: 32px; height: 32px; border-radius: 16px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; z-index: 2; }
+                     .btn-del-shift { position: absolute; top: 8px; right: 8px; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); width: 32px; height: 32px; border-radius: 16px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.card { position: relative; }
 .btn-del-shift:hover { background: #ef4444; color: #fff; }
 .card { position: relative; } color: #fecaca; padding: 8px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
 .empty-text { color: #64748b; font-style: italic; text-align: center; padding: 14px; }
@@ -316,6 +318,7 @@ function renderBoss() {
   document.querySelectorAll('.tab').forEach(t => { t.onclick = () => switchBossTab(t.dataset.tab); });
   document.querySelectorAll('.btn-approve').forEach(btn => { btn.onclick = () => approveWorker(btn.dataset.id); });
   document.querySelectorAll('.btn-delete-worker').forEach(btn => { btn.onclick = () => deleteWorker(btn.dataset.id, btn.dataset.name); });  document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
+    document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
   document.querySelectorAll('.avatar[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
   document.querySelectorAll('.quick-btn').forEach(b => { b.onclick = () => quickRange(b.dataset.range); });
   const btnApply = document.getElementById('applyReport');
@@ -347,7 +350,6 @@ function renderTodayTab() {
   };
   return `${d.pending.length ? `<div class="section"><div class="section-title pending">⚠️ Заявки на доступ (${d.pending.length})</div>${d.pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">🟢 Сейчас на смене (${d.onShift.length})</div>${d.onShift.length === 0 ? '<div class="empty-text">Сейчас никого на смене нет</div>' : d.onShift.map(s => renderCard(s, false)).join('')}</div><div class="section"><div class="section-title done">🏁 Завершили смену (${d.done.length})</div>${d.done.length === 0 ? '<div class="empty-text">Пока никто не завершил</div>' : d.done.map(s => renderCard(s, true)).join('')}</div>`;
 }
-
 function renderReportTab() {
   const from = state.reportFrom || monthStartISO();
   const to = state.reportTo || todayISO();
@@ -473,6 +475,16 @@ async function deleteWorker(id, name) {
   } catch (e) { showToast(e.message, 'error'); }
 }
 
+async function deleteShift(id, info) {
+  if (!confirm(`Удалить смену?\n\n${info}\n\nЭто действие нельзя отменить.`)) return;
+  try {
+    await api(`/api/boss/shifts/${id}`, { method: 'DELETE' });
+    showToast('Смена удалена ✅');
+    if (state.bossTab === 'today') { await loadBoss(); }
+    else if (state.bossTab === 'report') { state.reportSummary = null; await loadReport(); }
+    renderBoss();
+  } catch (e) { showToast(e.message, 'error'); }
+}
 async function deleteShift(id, info) {
   if (!confirm(`Удалить смену?\n\n${info}\n\nЭто действие нельзя отменить.`)) return;
   try {
