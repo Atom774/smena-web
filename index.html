@@ -24,7 +24,7 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .logout-btn { background: #334155; color: #cbd5e1; padding: 7px 12px; border: none; border-radius: 8px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
 .content { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 .tabs { display: flex; background: #0f172a; border-bottom: 1px solid #1e293b; flex-shrink: 0; overflow-x: auto; }
-.tab { flex: 1; min-width: 80px; padding: 13px 8px; text-align: center; color: #64748b; font-size: 12px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
+.tab { flex: 1; min-width: 70px; padding: 13px 6px; text-align: center; color: #64748b; font-size: 11px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
 .tab.active { color: #22d3ee; border-bottom-color: #22d3ee; }
 .input { background: #1e293b; color: #fff; padding: 14px 16px; border-radius: 12px; margin-bottom: 12px; font-size: 16px; border: 1px solid #334155; outline: none; width: 100%; }
 .input:focus { border-color: #22d3ee; }
@@ -48,9 +48,11 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .section-title.pending { color: #f59e0b; }
 .section-title.on-shift { color: #22c55e; }
 .section-title.done { color: #94a3b8; }
+.section-title.accountant { color: #a78bfa; }
 .day-title { font-size: 13px; color: #94a3b8; font-weight: 700; margin: 18px 0 8px 2px; text-transform: uppercase; letter-spacing: 0.5px; }
 .card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; position: relative; }
 .card.done { opacity: 0.78; }
+.card.accountant-card { border-left: 3px solid #a78bfa; }
 .card-name { color: #fff; font-size: 15px; font-weight: 700; }
 .card-sub { color: #94a3b8; font-size: 13px; margin-top: 3px; }
 .card-late { color: #f59e0b; font-weight: 700; margin-top: 4px; font-size: 13px; }
@@ -95,11 +97,15 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .field-row .input { flex: 1; }
 .btn-geo { background: #22d3ee; color: #0f172a; border: none; padding: 14px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; font-size: 14px; }
 .btn-save { background: #16a34a; color: #fff; border: none; padding: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 20px; font-size: 16px; }
-.btn-rate { background: #0284c7; color: #fff; padding: 9px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
+.btn-rate, .btn-info { background: #0284c7; color: #fff; padding: 9px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
+.btn-info { background: #475569; }
+.btn-adv { background: #a78bfa; color: #0f172a; padding: 9px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 700; cursor: pointer; font-size: 13px; }
 .info-card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid #22d3ee; }
+.info-card.accent { border-left-color: #a78bfa; }
 .info-card-title { color: #fff; font-weight: 700; margin-bottom: 4px; }
 .info-card-sub { color: #94a3b8; font-size: 13px; line-height: 1.4; }
 .worker-rate { color: #22c55e; font-size: 13px; font-weight: 700; margin-top: 4px; }
+.worker-info-line { color: #cbd5e1; font-size: 12px; margin-top: 3px; }
 .person-head { background: linear-gradient(135deg, #1e3a8a, #0f172a); padding: 18px; border-radius: 16px; margin-bottom: 18px; border: 1px solid rgba(56,189,248,0.2); }
 .person-name { color: #fff; font-size: 22px; font-weight: 900; margin-bottom: 4px; }
 .person-phone { color: #94a3b8; font-size: 13px; }
@@ -120,6 +126,33 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .shift-bottom-info { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #334155; margin-bottom: 10px; }
 .shift-hours-info { color: #22d3ee; font-weight: 700; font-size: 14px; }
 .shift-salary-info { color: #22c55e; font-weight: 700; font-size: 14px; }
+
+/* === Кабинет бухгалтера === */
+.acc-table { background: #1e293b; border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+.acc-row { padding: 14px; border-bottom: 1px solid #334155; cursor: pointer; transition: all 0.15s; }
+.acc-row:last-child { border-bottom: none; }
+.acc-row:active { background: #334155; }
+.acc-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.acc-name { color: #fff; font-size: 15px; font-weight: 700; }
+.acc-num { color: #a78bfa; font-size: 11px; background: rgba(167,139,250,0.15); padding: 2px 8px; border-radius: 8px; font-weight: 700; }
+.acc-position { color: #94a3b8; font-size: 12px; }
+.acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #334155; }
+.acc-cell { }
+.acc-cell-label { color: #64748b; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.acc-cell-value { color: #fff; font-size: 14px; font-weight: 700; margin-top: 2px; }
+.acc-cell-value.green { color: #22c55e; }
+.acc-cell-value.purple { color: #a78bfa; }
+.acc-cell-value.red { color: #f87171; }
+.acc-cell-value.cyan { color: #22d3ee; }
+.acc-cell-value.big { font-size: 16px; }
+.acc-totals { background: linear-gradient(135deg, #a78bfa, #7c3aed); padding: 16px; border-radius: 16px; margin-bottom: 14px; }
+.acc-totals-title { color: rgba(255,255,255,0.9); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.acc-totals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acc-totals-item { background: rgba(0,0,0,0.25); padding: 10px; border-radius: 10px; text-align: center; }
+.acc-totals-value { color: #fff; font-size: 18px; font-weight: 900; }
+.acc-totals-label { color: rgba(255,255,255,0.85); font-size: 10px; margin-top: 2px; text-transform: uppercase; }
+.btn-set-advance { background: #a78bfa; color: #0f172a; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; font-size: 13px; margin-top: 8px; }
+
 .pending-box { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 30px; text-align: center; max-width: 400px; margin: 0 auto; }
 .pending-icon { font-size: 60px; margin-bottom: 20px; }
 .pending-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
@@ -179,7 +212,7 @@ const API_URL = 'https://smena-2e16.onrender.com';
 const LOGO_URL = '/logo.png';
 const app = document.getElementById('app');
 const toast = document.getElementById('toast');
-let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null, personView: null };
+let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, accountants: null, settings: null, personView: null };
 let isLoginMode = true;
 
 function showToast(msg, type = 'success') {
@@ -208,7 +241,7 @@ function saveAuth(token, user) {
 function logout() {
   localStorage.removeItem('smena_token');
   localStorage.removeItem('smena_user');
-  state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null, personView: null };
+  state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, accountants: null, settings: null, personView: null };
   clearInterval(window.bossInterval);
   renderAuth();
 }
@@ -217,6 +250,7 @@ function fmtTime(d) { if (!d) return '—'; return new Date(d).toLocaleTimeStrin
 function fmtDate(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }); }
 function fmtDateLong(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }); }
 function fmtMoney(n) { if (n === null || n === undefined || isNaN(n)) return '—'; return Math.round(parseFloat(n)).toLocaleString('ru-RU') + ' ₽'; }
+function fmtMoneyPlain(n) { if (n === null || n === undefined || isNaN(n)) return '0'; return Math.round(parseFloat(n)).toLocaleString('ru-RU'); }
 function todayISO() { const d = new Date(); return d.toISOString().split('T')[0]; }
 function daysAgoISO(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().split('T')[0]; }
 function monthStartISO() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().split('T')[0]; }
@@ -238,7 +272,14 @@ async function loadMe() {
     const data = await api('/api/me');
     state.user = data.user;
     state.openShift = data.openShift;
+    state.settings = data.settings;
     if (state.user.role === 'boss') await loadBoss();
+    if (state.user.role === 'accountant') {
+      state.bossTab = 'acc_payroll';
+      state.reportFrom = monthStartISO();
+      state.reportTo = todayISO();
+      await loadReport();
+    }
     render();
   } catch (e) {
     showToast('Сессия истекла, войдите снова', 'error');
@@ -265,6 +306,11 @@ async function loadReport() {
 
 async function loadWorkers() {
   try { const data = await api('/api/boss/workers'); state.workers = data.workers; }
+  catch (e) { showToast(e.message, 'error'); }
+}
+
+async function loadAccountants() {
+  try { const data = await api('/api/boss/accountants'); state.accountants = data.accountants; }
   catch (e) { showToast(e.message, 'error'); }
 }
 
@@ -330,7 +376,7 @@ async function handleAuth() {
 }
 
 function renderPending() {
-  app.innerHTML = `<div class="content"><div class="pending-box"><div class="pending-icon">⏳</div><div class="pending-title">Заявка на рассмотрении</div><div class="pending-sub">Руководитель ещё не подтвердил ваш профиль. Когда вас одобрят, доступ откроется.</div><button class="btn-primary" id="refreshBtn">Проверить статус</button><button class="link-btn" id="logoutBtn">Выйти</button></div></div>`;
+  app.innerHTML = `<div class="content"><div class="pending-box"><div class="pending-icon">⏳</div><div class="pending-title">Заявка на рассмотрении</div><div class="pending-sub">Руководитель ещё не подтвердил ваш профиль.</div><button class="btn-primary" id="refreshBtn">Проверить статус</button><button class="link-btn" id="logoutBtn">Выйти</button></div></div>`;
   document.getElementById('refreshBtn').onclick = loadMe;
   document.getElementById('logoutBtn').onclick = logout;
 }
@@ -346,44 +392,58 @@ async function switchBossTab(tab) {
   state.bossTab = tab;
   state.personView = null;
   if (tab === 'report') { if (!state.reportSummary) await loadReport(); }
-  else if (tab === 'workers') { await loadWorkers(); if (!state.settings) await loadSettings(); }
+  else if (tab === 'workers') { await loadWorkers(); if (!state.settings) await loadSettings(); if (!state.accountants) await loadAccountants(); }
   else if (tab === 'settings') { if (!state.settings) await loadSettings(); }
   else if (tab === 'today') { await loadBoss(); }
+  else if (tab === 'acc_payroll') { await loadReport(); }
   renderBoss();
 }
 
 function renderBoss() {
-  // Если открыта история сотрудника — показываем её, а не вкладки
-  if (state.personView) {
-    renderPersonView();
-    return;
+  if (state.personView) { renderPersonView(); return; }
+  const isAcc = state.user.role === 'accountant';
+  let tabs;
+  if (isAcc) {
+    tabs = `<div class="tabs"><div class="tab ${state.bossTab==='acc_payroll'?'active':''}" data-tab="acc_payroll">💼 Ведомость</div></div>`;
+  } else {
+    tabs = `<div class="tabs"><div class="tab ${state.bossTab==='today'?'active':''}" data-tab="today">🏠 Сегодня</div><div class="tab ${state.bossTab==='report'?'active':''}" data-tab="report">📊 Отчёты</div><div class="tab ${state.bossTab==='workers'?'active':''}" data-tab="workers">👥 Люди</div><div class="tab ${state.bossTab==='settings'?'active':''}" data-tab="settings">⚙️ Настройки</div></div>`;
   }
-  const tabs = `<div class="tabs"><div class="tab ${state.bossTab==='today'?'active':''}" data-tab="today">🏠 Сегодня</div><div class="tab ${state.bossTab==='report'?'active':''}" data-tab="report">📊 Отчёты</div><div class="tab ${state.bossTab==='workers'?'active':''}" data-tab="workers">👥 Люди</div><div class="tab ${state.bossTab==='settings'?'active':''}" data-tab="settings">⚙️ Настройки</div></div>`;
   let content = '';
   if (state.bossTab === 'today') content = renderTodayTab();
   else if (state.bossTab === 'report') content = renderReportTab();
   else if (state.bossTab === 'workers') content = renderWorkersTab();
   else if (state.bossTab === 'settings') content = renderSettingsTab();
-  app.innerHTML = `<div class="header"><div class="header-left"><div><div class="greeting">👑 Руководитель</div><div class="header-name">${state.user.fullName}</div></div></div><button class="logout-btn" id="logoutBtn">Выход</button></div>${tabs}<div class="content">${content}</div>`;
+  else if (state.bossTab === 'acc_payroll') content = renderAccountantTab();
+
+  const roleLabel = isAcc ? '💼 Бухгалтер' : '👑 Руководитель';
+  app.innerHTML = `<div class="header"><div class="header-left"><div><div class="greeting">${roleLabel}</div><div class="header-name">${state.user.fullName}</div></div></div><button class="logout-btn" id="logoutBtn">Выход</button></div>${tabs}<div class="content">${content}</div>`;
+
   document.getElementById('logoutBtn').onclick = logout;
   document.querySelectorAll('.tab').forEach(t => { t.onclick = () => switchBossTab(t.dataset.tab); });
   document.querySelectorAll('.btn-approve').forEach(btn => { btn.onclick = () => approveWorker(btn.dataset.id); });
   document.querySelectorAll('.btn-delete-worker').forEach(btn => { btn.onclick = () => deleteWorker(btn.dataset.id, btn.dataset.name); });
   document.querySelectorAll('.btn-rate').forEach(btn => { btn.onclick = () => setRate(btn.dataset.id, btn.dataset.name, btn.dataset.current); });
+  document.querySelectorAll('.btn-info').forEach(btn => { btn.onclick = () => setWorkerInfo(btn.dataset.id, btn.dataset.name, btn.dataset.num, btn.dataset.pos); });
+  document.querySelectorAll('.btn-adv').forEach(btn => { btn.onclick = () => setAdvance(btn.dataset.id, btn.dataset.name, btn.dataset.current); });
   document.querySelectorAll('.btn-map').forEach(btn => { btn.onclick = () => openMap(btn.dataset.lat, btn.dataset.lon); });
   document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
   document.querySelectorAll('.avatar[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
-  document.querySelectorAll('.shift-photo[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
   document.querySelectorAll('.quick-btn').forEach(b => { b.onclick = () => quickRange(b.dataset.range); });
   document.querySelectorAll('.person-click').forEach(r => { r.onclick = () => openPersonView(r.dataset.id, r.dataset.name, r.dataset.phone, r.dataset.rate); });
+  document.querySelectorAll('.acc-click').forEach(r => { r.onclick = () => openPersonView(r.dataset.id, r.dataset.name, r.dataset.phone, r.dataset.rate); });
   const btnApply = document.getElementById('applyReport');
   if (btnApply) btnApply.onclick = applyReport;
   const btnExport = document.getElementById('exportReport');
   if (btnExport) btnExport.onclick = exportExcel;
+  const btnExportAcc = document.getElementById('exportAccountant');
+  if (btnExportAcc) btnExportAcc.onclick = exportAccountant;
   const btnGeo = document.getElementById('getGeoBtn');
   if (btnGeo) btnGeo.onclick = getCurrentGeo;
   const btnSave = document.getElementById('saveSettingsBtn');
   if (btnSave) btnSave.onclick = saveSettings;
+  const btnNewAcc = document.getElementById('newAccountantBtn');
+  if (btnNewAcc) btnNewAcc.onclick = createAccountant;
+
   if (state.bossTab === 'today') {
     clearInterval(window.bossInterval);
     window.bossInterval = setInterval(async () => {
@@ -440,23 +500,185 @@ function renderReportTab() {
 
 function renderWorkersTab() {
   const w = state.workers || [];
+  const acc = state.accountants || [];
   const approved = w.filter(x => x.approved);
   const pending = w.filter(x => !x.approved);
   const defRate = parseFloat(state.settings?.default_rate || 0);
   const defHint = defRate > 0 ? `<div class="info-card"><div class="info-card-title">💰 Ставка по умолчанию: ${defRate} ₽/час</div><div class="info-card-sub">Применяется ко всем, у кого индивидуальная ставка не задана. Изменить в разделе ⚙️ Настройки.</div></div>` : `<div class="info-card"><div class="info-card-title">💰 Ставка по умолчанию не задана</div><div class="info-card-sub">Задайте её в ⚙️ Настройки, либо укажите индивидуально каждому сотруднику ниже.</div></div>`;
-  return `${defHint}${pending.length ? `<div class="section"><div class="section-title pending">⚠️ Ждут одобрения (${pending.length})</div>${pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить заявку</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">✅ Активные (${approved.length})</div>${approved.length === 0 ? '<div class="empty-text">Пока нет одобренных</div>' : approved.map(p => {
+
+  const accSection = `<div class="section"><div class="section-title accountant">💼 Бухгалтеры (${acc.length})</div><div class="info-card accent"><div class="info-card-title">Создание бухгалтера</div><div class="info-card-sub">Бухгалтер увидит только ведомость зарплат и сможет ставить аванс каждому сотруднику. Логин — номер телефона, пароль придумайте сами.</div></div><button class="btn-primary" id="newAccountantBtn" style="margin-bottom: 10px;">➕ Создать бухгалтера</button>${acc.length === 0 ? '<div class="empty-text">Пока бухгалтеров нет</div>' : acc.map(a => `<div class="card accountant-card"><div class="card-name">💼 ${a.full_name}</div><div class="card-sub">Тел: ${a.phone}</div><button class="btn-delete-worker" data-id="${a.id}" data-name="${a.full_name}">Удалить бухгалтера</button></div>`).join('')}</div>`;
+
+  return `${defHint}${pending.length ? `<div class="section"><div class="section-title pending">⚠️ Ждут одобрения (${pending.length})</div>${pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить заявку</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">✅ Сотрудники (${approved.length})</div>${approved.length === 0 ? '<div class="empty-text">Пока нет одобренных</div>' : approved.map(p => {
     const hasRate = p.hourly_rate !== null && p.hourly_rate !== undefined;
     const rateText = hasRate ? `${parseFloat(p.hourly_rate)} ₽/ч (индивидуально)` : (defRate > 0 ? `${defRate} ₽/ч (по умолчанию)` : 'не задана');
-    return `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><div class="worker-rate">💰 Ставка: ${rateText}</div><button class="btn-rate" data-id="${p.id}" data-name="${p.full_name.replace(/"/g, '&quot;')}" data-current="${hasRate ? p.hourly_rate : ''}">✏️ Изменить ставку</button><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить сотрудника</button></div>`;
-  }).join('')}</div>`;
+    const safeName = p.full_name.replace(/"/g, '&quot;');
+    return `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><div class="worker-info-line">🪪 Таб.№: ${p.personnel_number || '—'} · 💼 ${p.position || '—'}</div><div class="worker-rate">💰 Ставка: ${rateText}</div><button class="btn-info" data-id="${p.id}" data-name="${safeName}" data-num="${p.personnel_number || ''}" data-pos="${(p.position || '').replace(/"/g, '&quot;')}">🪪 Таб.№ и должность</button><button class="btn-rate" data-id="${p.id}" data-name="${safeName}" data-current="${hasRate ? p.hourly_rate : ''}">💰 Изменить ставку</button><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить сотрудника</button></div>`;
+  }).join('')}</div>${accSection}`;
 }
 
 function renderSettingsTab() {
   const s = state.settings || {};
-  return `<div class="settings-form"><div class="info-card"><div class="info-card-title">⚙️ Настройки объекта</div><div class="info-card-sub">Эти параметры применяются ко всем сотрудникам. Если стоите сейчас на объекте — нажмите «Взять координаты с моего телефона» для автоматической настройки.</div></div><label class="field-label">🏗 Название объекта</label><input class="input" id="setSiteName" value="${s.site_name || ''}" placeholder="Например: Склад №1"><label class="field-label">📍 Координаты объекта (широта, долгота)</label><div class="field-row"><input class="input" id="setSiteLat" value="${s.site_lat || ''}" placeholder="Широта" inputmode="decimal"><input class="input" id="setSiteLon" value="${s.site_lon || ''}" placeholder="Долгота" inputmode="decimal"></div><button class="btn-geo" id="getGeoBtn">📍 Взять координаты с моего телефона</button><div class="field-hint">Нажмите эту кнопку, когда стоите прямо на объекте — координаты заполнятся автоматически</div><label class="field-label">📏 Радиус рабочей зоны (в метрах)</label><input class="input" id="setSiteRadius" value="${s.site_radius || 300}" placeholder="300" inputmode="numeric"><div class="field-hint">Рекомендуется от 100 до 500 м</div><label class="field-label">🕘 Время начала смены</label><input class="input" id="setShiftStart" value="${s.shift_start || '09:00'}" placeholder="09:00"><div class="field-hint">В формате ЧЧ:ММ. Пример: 08:30, 09:00, 10:00</div><label class="field-label">⏰ Допустимое опоздание (в минутах)</label><input class="input" id="setLateMinutes" value="${s.late_minutes || 10}" placeholder="10" inputmode="numeric"><div class="field-hint">После скольких минут от начала смены отметка считается опозданием</div><label class="field-label">💰 Ставка по умолчанию (₽/час)</label><input class="input" id="setDefaultRate" value="${s.default_rate || ''}" placeholder="350" inputmode="decimal"><div class="field-hint">Применяется ко всем сотрудникам, у кого не задана индивидуальная ставка. 0 = отключить расчёт зарплаты.</div><button class="btn-save" id="saveSettingsBtn">💾 Сохранить настройки</button></div>`;
+  return `<div class="settings-form"><div class="info-card"><div class="info-card-title">⚙️ Настройки объекта</div><div class="info-card-sub">Эти параметры применяются ко всем сотрудникам. Если стоите сейчас на объекте — нажмите «Взять координаты с моего телефона».</div></div><label class="field-label">🏗 Название объекта</label><input class="input" id="setSiteName" value="${s.site_name || ''}" placeholder="Например: Склад №1"><label class="field-label">📍 Координаты объекта (широта, долгота)</label><div class="field-row"><input class="input" id="setSiteLat" value="${s.site_lat || ''}" placeholder="Широта" inputmode="decimal"><input class="input" id="setSiteLon" value="${s.site_lon || ''}" placeholder="Долгота" inputmode="decimal"></div><button class="btn-geo" id="getGeoBtn">📍 Взять координаты с моего телефона</button><div class="field-hint">Нажмите когда стоите прямо на объекте — координаты заполнятся автоматически</div><label class="field-label">📏 Радиус рабочей зоны (в метрах)</label><input class="input" id="setSiteRadius" value="${s.site_radius || 300}" placeholder="300" inputmode="numeric"><div class="field-hint">Рекомендуется от 100 до 500 м</div><label class="field-label">🕘 Время начала смены</label><input class="input" id="setShiftStart" value="${s.shift_start || '09:00'}" placeholder="09:00"><div class="field-hint">В формате ЧЧ:ММ. Пример: 08:30, 09:00, 10:00</div><label class="field-label">⏰ Допустимое опоздание (в минутах)</label><input class="input" id="setLateMinutes" value="${s.late_minutes || 10}" placeholder="10" inputmode="numeric"><div class="field-hint">После скольких минут от начала смены отметка считается опозданием</div><label class="field-label">💰 Ставка по умолчанию (₽/час)</label><input class="input" id="setDefaultRate" value="${s.default_rate || ''}" placeholder="350" inputmode="decimal"><div class="field-hint">Применяется ко всем, у кого нет индивидуальной ставки. 0 = отключить расчёт зарплаты.</div><label class="field-label">📊 Налог / удержание (%)</label><input class="input" id="setTaxPercent" value="${s.tax_percent === null || s.tax_percent === undefined ? 13 : s.tax_percent}" placeholder="13" inputmode="decimal"><div class="field-hint">Процент удержания из начисленной зарплаты. Например: 13% НДФЛ. 0 = без налога.</div><button class="btn-save" id="saveSettingsBtn">💾 Сохранить настройки</button></div>`;
 }
 
-// ====== ИСТОРИЯ СОТРУДНИКА ======
+// ===== КАБИНЕТ БУХГАЛТЕРА =====
+
+function renderAccountantTab() {
+  const from = state.reportFrom || monthStartISO();
+  const to = state.reportTo || todayISO();
+  const activeRange = getActiveRange(from, to);
+  const summary = state.reportSummary || [];
+  const tax = parseFloat(state.settings?.tax_percent || 0);
+
+  let totalHours = 0, totalGross = 0, totalTax = 0, totalAdv = 0, totalNet = 0;
+  summary.forEach(r => {
+    const rate = getEffectiveRate(r.hourly_rate);
+    const hours = parseFloat(r.total_hours);
+    const adv = parseFloat(r.advance || 0);
+    const gross = rate ? hours * rate : 0;
+    const taxSum = gross * tax / 100;
+    const net = gross - taxSum - adv;
+    totalHours += hours;
+    totalGross += gross;
+    totalTax += taxSum;
+    totalAdv += adv;
+    totalNet += net;
+  });
+
+  const rows = summary.map(r => {
+    const rate = getEffectiveRate(r.hourly_rate);
+    const hours = parseFloat(r.total_hours);
+    const adv = parseFloat(r.advance || 0);
+    const gross = rate ? hours * rate : 0;
+    const taxSum = gross * tax / 100;
+    const net = gross - taxSum - adv;
+    const safeName = (r.full_name || '').replace(/"/g, '&quot;');
+    return `<div class="acc-row acc-click" data-id="${r.id}" data-name="${safeName}" data-phone="${r.phone || ''}" data-rate="${r.hourly_rate || ''}">
+      <div class="acc-row-head">
+        <div style="flex:1;min-width:0;">
+          <div class="acc-name">${r.full_name}</div>
+          <div class="acc-position">${r.position || '— должность не указана'}</div>
+        </div>
+        <div class="acc-num">${r.personnel_number || '№—'}</div>
+      </div>
+      <div class="acc-grid">
+        <div class="acc-cell">
+          <div class="acc-cell-label">Часов</div>
+          <div class="acc-cell-value cyan">${hours.toFixed(0)}</div>
+        </div>
+        <div class="acc-cell">
+          <div class="acc-cell-label">Ставка</div>
+          <div class="acc-cell-value">${rate ? rate + ' ₽/ч' : '—'}</div>
+        </div>
+        <div class="acc-cell">
+          <div class="acc-cell-label">Начислено</div>
+          <div class="acc-cell-value green">${fmtMoney(gross)}</div>
+        </div>
+        <div class="acc-cell">
+          <div class="acc-cell-label">Налог ${tax}%</div>
+          <div class="acc-cell-value red">−${fmtMoney(taxSum)}</div>
+        </div>
+        <div class="acc-cell">
+          <div class="acc-cell-label">Аванс</div>
+          <div class="acc-cell-value purple">−${fmtMoney(adv)}</div>
+        </div>
+        <div class="acc-cell">
+          <div class="acc-cell-label">К выдаче</div>
+          <div class="acc-cell-value green big">${fmtMoney(net)}</div>
+        </div>
+      </div>
+      <button class="btn-set-advance btn-adv" data-id="${r.id}" data-name="${safeName}" data-current="${adv || ''}">💵 Задать аванс для ${r.full_name.split(' ')[0]}</button>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="info-card accent">
+      <div class="info-card-title">💼 Ведомость заработной платы</div>
+      <div class="info-card-sub">Период: <b>${fmtDate(from)} — ${fmtDate(to)}</b>. Налог: <b>${tax}%</b>. Нажмите на сотрудника — откроется его история смен.</div>
+    </div>
+
+    <div class="filter-box">
+      <div class="quick-buttons" style="margin-bottom: 10px;">
+        <button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button>
+        <button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button>
+        <button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button>
+      </div>
+      <div class="filter-row">
+        <input type="date" class="filter-input" id="dateFrom" value="${from}">
+        <input type="date" class="filter-input" id="dateTo" value="${to}">
+        <button class="filter-btn" id="applyReport">OK</button>
+      </div>
+    </div>
+
+    <div class="acc-totals">
+      <div class="acc-totals-title">📊 Итого за период</div>
+      <div class="acc-totals-grid">
+        <div class="acc-totals-item"><div class="acc-totals-value">${totalHours.toFixed(0)}</div><div class="acc-totals-label">Часов</div></div>
+        <div class="acc-totals-item"><div class="acc-totals-value">${fmtMoneyPlain(totalGross)}</div><div class="acc-totals-label">Начислено ₽</div></div>
+        <div class="acc-totals-item"><div class="acc-totals-value">−${fmtMoneyPlain(totalTax)}</div><div class="acc-totals-label">Налог ₽</div></div>
+        <div class="acc-totals-item"><div class="acc-totals-value">−${fmtMoneyPlain(totalAdv)}</div><div class="acc-totals-label">Аванс ₽</div></div>
+      </div>
+      <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 10px; text-align: center; margin-top: 10px;">
+        <div style="color: rgba(255,255,255,0.9); font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">💰 К выдаче «на руки»</div>
+        <div style="color: #fff; font-size: 26px; font-weight: 900; margin-top: 4px;">${fmtMoney(totalNet)}</div>
+      </div>
+    </div>
+
+    <button class="export-btn" id="exportAccountant">📥 Скачать ведомость Excel (CSV)</button>
+
+    <div class="section">
+      <div class="section-title">👥 Сотрудники (${summary.length})</div>
+      ${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : `<div class="acc-table">${rows}</div>`}
+    </div>
+  `;
+}
+
+function exportAccountant() {
+  const summary = state.reportSummary || [];
+  if (!summary.length) return showToast('Нет данных для экспорта', 'error');
+  const tax = parseFloat(state.settings?.tax_percent || 0);
+  let csv = `Ведомость заработной платы за период ${state.reportFrom} — ${state.reportTo}\n`;
+  csv += `Налог: ${tax}%\n\n`;
+  csv += 'Таб.№;Фамилия Имя;Должность;Часов;Ставка ₽/ч;Начислено ₽;Налог ₽;Аванс ₽;К выдаче ₽\n';
+  let tH=0,tG=0,tT=0,tA=0,tN=0;
+  summary.forEach(r => {
+    const rate = getEffectiveRate(r.hourly_rate);
+    const hours = parseFloat(r.total_hours);
+    const adv = parseFloat(r.advance || 0);
+    const gross = rate ? hours * rate : 0;
+    const taxSum = gross * tax / 100;
+    const net = gross - taxSum - adv;
+    tH += hours; tG += gross; tT += taxSum; tA += adv; tN += net;
+    csv += [r.personnel_number || '', r.full_name, r.position || '', hours.toFixed(0), rate || 0, Math.round(gross), Math.round(taxSum), Math.round(adv), Math.round(net)].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
+  });
+  csv += `"";"ИТОГО";"";"${tH.toFixed(0)}";"";"${Math.round(tG)}";"${Math.round(tT)}";"${Math.round(tA)}";"${Math.round(tN)}"\n`;
+  const bom = '\ufeff';
+  const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `vedomost_${state.reportFrom}_${state.reportTo}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Ведомость скачана ✅');
+}
+
+async function createAccountant() {
+  const fullName = prompt('ФИО бухгалтера:');
+  if (!fullName || !fullName.trim()) return;
+  const phone = prompt('Телефон бухгалтера (10 цифр):');
+  if (!phone) return;
+  const password = prompt('Придумайте пароль (минимум 6 символов). ⚠️ Запишите его, восстановить нельзя:');
+  if (!password) return;
+  try {
+    const data = await api('/api/boss/accountants', { method: 'POST', body: JSON.stringify({ fullName, phone, password }) });
+    showToast(`✅ Бухгалтер создан!\nЛогин: ${data.phone}`);
+    await loadAccountants();
+    renderBoss();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+// === Остальные общие функции ===
 
 function openPersonView(id, name, phone, rate) {
   state.personView = { id, name, phone, rate: rate || null };
@@ -475,10 +697,8 @@ function renderPersonView() {
   const totalHours = completedShifts.reduce((sum, s) => sum + (new Date(s.end_time) - new Date(s.start_time)) / 3600000, 0);
   const effRate = getEffectiveRate(p.rate);
   const totalSalary = effRate ? totalHours * effRate : null;
-  const openCount = shifts.filter(s => !s.end_time).length;
   const lateCount = shifts.filter(s => s.is_late).length;
 
-  // Группируем смены по дате
   const byDate = {};
   shifts.forEach(s => {
     const key = fmtDate(s.start_time);
@@ -523,6 +743,8 @@ function renderPersonView() {
     return `<div class="day-title">🗓 ${fmtDateLong(grp.date)}</div>${dayHtml}`;
   }).join('');
 
+  const roleLabel = state.user.role === 'accountant' ? '💼 Бухгалтер' : '👑 Руководитель';
+
   app.innerHTML = `
     <div class="header">
       <div class="header-left">
@@ -539,22 +761,12 @@ function renderPersonView() {
         <div class="person-name">${p.name}</div>
         <div class="person-phone">📞 ${p.phone || '—'}${effRate ? ` · 💰 ${effRate} ₽/час` : ' · ставка не задана'}</div>
         <div class="person-stats">
-          <div class="person-stat">
-            <div class="person-stat-value">${completedShifts.length}</div>
-            <div class="person-stat-label">Смен</div>
-          </div>
-          <div class="person-stat">
-            <div class="person-stat-value">${totalHours.toFixed(0 )}</div>
-                                                                  
-            <div class="person-stat-label">Часов</div>
-          </div>
-          <div class="person-stat">
-            <div class="person-stat-value" style="color:${lateCount>0?'#f59e0b':'#22c55e'}">${lateCount}</div>
-            <div class="person-stat-label">Опоздан.</div>
-          </div>
+          <div class="person-stat"><div class="person-stat-value">${completedShifts.length}</div><div class="person-stat-label">Смен</div></div>
+          <div class="person-stat"><div class="person-stat-value">${totalHours.toFixed(0)}</div><div class="person-stat-label">Часов</div></div>
+          <div class="person-stat"><div class="person-stat-value" style="color:${lateCount>0?'#f59e0b':'#22c55e'}">${lateCount}</div><div class="person-stat-label">Опоздан.</div></div>
         </div>
         ${totalSalary !== null ? `<div class="person-salary-big">
-          <div class="person-salary-big-label">К выплате за период</div>
+          <div class="person-salary-big-label">Начислено за период</div>
           <div class="person-salary-big-value">${fmtMoney(totalSalary)}</div>
         </div>` : ''}
         <div style="color:#94a3b8;font-size:12px;margin-top:10px;text-align:center;">Период: ${periodText}</div>
@@ -573,7 +785,7 @@ function renderPersonView() {
 }
 
 async function setRate(id, name, current) {
-  const input = prompt(`Ставка для «${name}» (₽/час):\n\nВведите число (например 350). Оставьте пустым — будет использоваться ставка по умолчанию.`, current || '');
+  const input = prompt(`Ставка для «${name}» (₽/час):\n\nВведите число (например 350). Пусто = использовать ставку по умолчанию.`, current || '');
   if (input === null) return;
   const rate = input.trim() === '' ? null : parseFloat(input.replace(',', '.'));
   if (rate !== null && (isNaN(rate) || rate < 0 || rate > 100000)) return showToast('Ставка должна быть числом от 0 до 100000', 'error');
@@ -582,6 +794,34 @@ async function setRate(id, name, current) {
     showToast(rate === null ? '✅ Индивидуальная ставка удалена' : `✅ Ставка ${rate} ₽/ч сохранена`);
     await loadWorkers();
     state.reportSummary = null;
+    renderBoss();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+async function setWorkerInfo(id, name, curNum, curPos) {
+  const num = prompt(`Табельный номер для «${name}»:\n\nНапример 001, 2024/15, или оставьте пустым`, curNum || '');
+  if (num === null) return;
+  const pos = prompt(`Должность для «${name}»:\n\nНапример Прораб, Разнорабочий, Крановщик`, curPos || '');
+  if (pos === null) return;
+  try {
+    await api(`/api/boss/workers/${id}/info`, { method: 'POST', body: JSON.stringify({ personnel_number: num.trim(), position: pos.trim() }) });
+    showToast('✅ Информация сохранена');
+    await loadWorkers();
+    state.reportSummary = null;
+    renderBoss();
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+async function setAdvance(id, name, current) {
+  const input = prompt(`Аванс для «${name}» (₽):\n\nСумма аванса, которая вычтется из зарплаты. Пусто или 0 — без аванса.`, current || '');
+  if (input === null) return;
+  const adv = input.trim() === '' ? 0 : parseFloat(input.replace(',', '.'));
+  if (isNaN(adv) || adv < 0) return showToast('Аванс должен быть положительным числом', 'error');
+  try {
+    await api(`/api/boss/workers/${id}/advance`, { method: 'POST', body: JSON.stringify({ advance: adv }) });
+    showToast(adv === 0 ? '✅ Аванс сброшен' : `✅ Аванс ${fmtMoney(adv)} сохранён`);
+    state.reportSummary = null;
+    await loadReport();
     renderBoss();
   } catch (e) { showToast(e.message, 'error'); }
 }
@@ -620,7 +860,8 @@ async function saveSettings() {
       site_radius: document.getElementById('setSiteRadius').value,
       shift_start: document.getElementById('setShiftStart').value,
       late_minutes: document.getElementById('setLateMinutes').value,
-      default_rate: document.getElementById('setDefaultRate').value || 0
+      default_rate: document.getElementById('setDefaultRate').value || 0,
+      tax_percent: document.getElementById('setTaxPercent').value || 0
     })});
     state.settings = data.settings;
     showToast('✅ Настройки сохранены');
@@ -657,12 +898,12 @@ function exportExcel() {
   const shifts = state.reportShifts || [];
   if (!shifts.length) return showToast('Нет данных для экспорта', 'error');
   const defRate = parseFloat(state.settings?.default_rate || 0);
-  let csv = 'Сотрудник;Телефон;Дата;Приход;Уход;Часы;Ставка ₽/ч;Сумма ₽;Место прихода;Опоздание\n';
+  let csv = 'Сотрудник;Телефон;Таб.№;Должность;Дата;Приход;Уход;Часы;Ставка ₽/ч;Сумма ₽;Место прихода;Опоздание\n';
   shifts.forEach(s => {
     const hours = s.end_time ? ((new Date(s.end_time) - new Date(s.start_time)) / 3600000) : 0;
     const rate = s.hourly_rate !== null && s.hourly_rate !== undefined ? parseFloat(s.hourly_rate) : (defRate > 0 ? defRate : null);
     const sum = rate && hours ? Math.round(hours * rate) : '';
-    csv += [s.full_name, s.phone, fmtDate(s.start_time), fmtTime(s.start_time), s.end_time ? fmtTime(s.end_time) : 'на смене', hours ? hours.toFixed(0) : '', rate || '', sum, s.start_place || '', s.is_late ? 'да' : ''].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
+    csv += [s.full_name, s.phone, s.personnel_number || '', s.position || '', fmtDate(s.start_time), fmtTime(s.start_time), s.end_time ? fmtTime(s.end_time) : 'на смене', hours ? hours.toFixed(0) : '', rate || '', sum, s.start_place || '', s.is_late ? 'да' : ''].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
   });
   const bom = '\ufeff';
   const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8' });
@@ -686,11 +927,12 @@ async function approveWorker(id) {
 }
 
 async function deleteWorker(id, name) {
-  if (!confirm(`Удалить сотрудника "${name}"?\n\nВсе его смены тоже будут удалены.`)) return;
+  if (!confirm(`Удалить «${name}»?\n\nВсе его смены тоже будут удалены.`)) return;
   try {
     await api(`/api/boss/workers/${id}`, { method: 'DELETE' });
     showToast('Удалён ✅');
     await loadWorkers();
+    if (state.accountants) await loadAccountants();
     renderBoss();
   } catch (e) { showToast(e.message, 'error'); }
 }
@@ -707,7 +949,7 @@ async function deleteShift(id, info) {
     } else if (state.bossTab === 'today') {
       await loadBoss();
       renderBoss();
-    } else if (state.bossTab === 'report') {
+    } else {
       state.reportSummary = null;
       await loadReport();
       renderBoss();
@@ -796,8 +1038,8 @@ async function capturePhoto() {
 
 function render() {
   if (!state.token || !state.user) return renderAuth();
+  if (state.user.role === 'boss' || state.user.role === 'accountant') return renderBoss();
   if (!state.user.approved) return renderPending();
-  if (state.user.role === 'boss') return renderBoss();
   return renderWorker();
 }
 
