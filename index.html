@@ -4,26 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-  
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1e3a8a">
 <title>СК АТОМ</title>
-  <link rel="apple-touch-icon" href="https://res.cloudinary.com/ddy6vmvq/image/upload/w_180,h_180,c_fill/v1798541961/IMG_20261229_155436.jpg">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/ddy6vmvq/image/upload/w_180,h_180,c_fill/v1798541961/IMG_20261229_155436.jpg">
 <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/ddy6vmvq/image/upload/w_192,h_192,c_fill/v1798541961/IMG_20261229_155436.jpg">
 <meta name="apple-mobile-web-app-title" content="СК АТОМ">
-
-<!-- PWA иконки -->
-<link rel="icon" type="image/png" href="https://res.cloudinary.com/ddy6vmvq/image/upload/v1798541961/IMG_20261229_155436.jpg">
-<link rel="apple-touch-icon" href="https://res.cloudinary.com/ddy6vmvq/image/upload/w_180,h_180,c_fill/v1798541961/IMG_20261229_155436.jpg">
-<link rel="apple-touch-icon" sizes="152x152" href="https://res.cloudinary.com/ddy6vmvq/image/upload/w_152,h_152,c_fill/v1798541961/IMG_20261229_155436.jpg">
-<link rel="apple-touch-icon" sizes="167x167" href="https://res.cloudinary.com/ddy6vmvq/image/upload/w_167,h_167,c_fill/v1798541961/IMG_20261229_155436.jpg">
-<link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/ddy6vmvq/image/upload/w_180,h_180,c_fill/v1798541961/IMG_20261229_155436.jpg">
-<meta name="apple-mobile-web-app-title" content="СК Атом">
-
-<!-- PWA Manifest встроенный -->
-<link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"СК Атом — Учёт смен","short_name":"СК Атом","description":"Учёт рабочих смен СК Атом","start_url":"/","display":"standalone","background_color":"%231e3a8a","theme_color":"%231e3a8a","orientation":"portrait","icons":[{"src":"https://res.cloudinary.com/ddy6vmvq/image/upload/w_192,h_192,c_fill/v1798541961/IMG_20261229_155436.jpg","sizes":"192x192","type":"image/jpeg","purpose":"any"},{"src":"https://res.cloudinary.com/ddy6vmvq/image/upload/w_512,h_512,c_fill/v1798541961/IMG_20261229_155436.jpg","sizes":"512x512","type":"image/jpeg","purpose":"any"},{"src":"https://res.cloudinary.com/ddy6vmvq/image/upload/w_512,h_512,c_fill/v1798541961/IMG_20261229_155436.jpg","sizes":"512x512","type":"image/jpeg","purpose":"maskable"}]}'>
-
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #fff; }
@@ -33,21 +20,14 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .header-name { color: #fff; font-size: 16px; font-weight: 700; margin-top: 2px; }
 .logout-btn { background: #334155; color: #cbd5e1; padding: 7px 12px; border: none; border-radius: 8px; font-size: 12px; cursor: pointer; }
 .content { flex: 1; overflow-y: auto; padding: 20px; -webkit-overflow-scrolling: touch; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-
 .tabs { display: flex; background: #0f172a; border-bottom: 1px solid #1e293b; flex-shrink: 0; overflow-x: auto; }
 .tab { flex: 1; min-width: 80px; padding: 13px 8px; text-align: center; color: #64748b; font-size: 12px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
 .tab.active { color: #22d3ee; border-bottom-color: #22d3ee; }
-
-.auth-box { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 32px 24px; max-width: 440px; margin: 0 auto; width: 100%; }
-.logo { font-size: 36px; font-weight: 900; color: #22d3ee; text-align: center; margin-bottom: 8px; }
-.sub-logo { font-size: 15px; color: #94a3b8; text-align: center; margin-bottom: 36px; }
 .input { background: #1e293b; color: #fff; padding: 14px 16px; border-radius: 12px; margin-bottom: 12px; font-size: 16px; border: 1px solid #334155; outline: none; width: 100%; }
 .input:focus { border-color: #22d3ee; }
 .btn-primary { background: #0284c7; color: #fff; padding: 15px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; }
 .btn-primary:disabled { opacity: 0.6; }
-.btn-secondary { background: #334155; color: #fff; padding: 12px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
 .link-btn { background: none; border: none; color: #22d3ee; text-align: center; font-size: 14px; padding: 18px 0; cursor: pointer; width: 100%; }
-
 .worker-body { display: flex; flex-direction: column; justify-content: center; height: 100%; max-width: 440px; margin: 0 auto; width: 100%; }
 .status-card { background: #1e293b; padding: 28px 20px; border-radius: 18px; text-align: center; margin-bottom: 24px; }
 .status-label { color: #94a3b8; font-size: 13px; margin-bottom: 8px; }
@@ -60,7 +40,6 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .action-btn.end { background: #ef4444; }
 .action-btn-title { font-size: 19px; }
 .action-btn-sub { font-size: 13px; opacity: 0.9; margin-top: 4px; font-weight: 500; }
-
 .section { margin-bottom: 22px; }
 .section-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
 .section-title.pending { color: #f59e0b; }
@@ -75,10 +54,8 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .avatar { width: 52px; height: 52px; border-radius: 26px; background: #334155; margin-right: 12px; object-fit: cover; flex-shrink: 0; cursor: pointer; }
 .avatar-col { flex: 1; min-width: 0; }
 .btn-approve { background: #22c55e; color: #fff; padding: 10px; border: none; border-radius: 8px; margin-top: 10px; width: 100%; font-weight: 700; cursor: pointer; }
-.btn-delete { background: #7f1d1d; color: #fecaca; padding: 8px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
 .btn-delete-worker { background: #7f1d1d; color: #fecaca; padding: 8px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
 .empty-text { color: #64748b; font-style: italic; text-align: center; padding: 14px; }
-
 .filter-box { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 16px; }
 .filter-row { display: flex; gap: 8px; margin-bottom: 8px; }
 .filter-row:last-child { margin-bottom: 0; }
@@ -96,8 +73,6 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .summary-hours { color: #22d3ee; font-size: 20px; font-weight: 900; }
 .summary-shifts { color: #94a3b8; font-size: 11px; }
 .export-btn { background: #16a34a; color: #fff; padding: 12px; border: none; border-radius: 10px; margin-bottom: 14px; width: 100%; font-weight: 700; cursor: pointer; font-size: 14px; }
-
-/* Настройки */
 .settings-form { max-width: 440px; margin: 0 auto; }
 .field-label { color: #94a3b8; font-size: 13px; font-weight: 600; margin-bottom: 6px; margin-top: 14px; display: block; }
 .field-hint { color: #64748b; font-size: 12px; margin-top: 4px; }
@@ -108,12 +83,10 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .info-card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid #22d3ee; }
 .info-card-title { color: #fff; font-weight: 700; margin-bottom: 4px; }
 .info-card-sub { color: #94a3b8; font-size: 13px; line-height: 1.4; }
-
 .pending-box { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 30px; text-align: center; max-width: 400px; margin: 0 auto; }
 .pending-icon { font-size: 60px; margin-bottom: 20px; }
 .pending-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
 .pending-sub { color: #94a3b8; font-size: 15px; line-height: 1.4; margin-bottom: 26px; }
-
 .camera-screen { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; flex-direction: column; }
 #video { flex: 1; width: 100%; object-fit: cover; background: #000; }
 .cam-top { position: absolute; top: calc(20px + env(safe-area-inset-top)); left: 20px; z-index: 10; }
@@ -125,19 +98,16 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .cam-hint { background: rgba(0,0,0,0.65); color: #fff; padding: 6px 14px; border-radius: 12px; margin-top: 14px; font-size: 13px; font-weight: 700; }
 .spinner { width: 28px; height: 28px; border: 3px solid #22d3ee; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-
 .photo-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .photo-modal img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
 .photo-modal-close { position: absolute; top: calc(20px + env(safe-area-inset-top)); right: 20px; background: #334155; color: #fff; border: none; width: 44px; height: 44px; border-radius: 22px; font-size: 18px; cursor: pointer; }
-
 #toast { position: fixed; top: calc(20px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; max-width: 90%; text-align: center; }
 #toast.show { display: block; }
 #toast.success { border-left: 4px solid #22c55e; }
 #toast.error { border-left: 4px solid #ef4444; }
 .loading-screen { display: flex; align-items: center; justify-content: center; height: 100%; }
-/* === АНИМИРОВАННЫЙ ЭКРАН ВХОДА === */
 .auth-screen { position: relative; height: 100vh; height: 100dvh; width: 100%; overflow: hidden; background: radial-gradient(ellipse at top, #1e3a8a 0%, #0f172a 50%, #000 100%); }
-.auth-stars { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+.auth-stars { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
 .particle { position: absolute; background: #38bdf8; border-radius: 50%; box-shadow: 0 0 10px #38bdf8, 0 0 20px rgba(56,189,248,0.5); opacity: 0; animation: floatParticle linear infinite; }
 @keyframes floatParticle {
   0% { transform: translate(0,0) scale(0); opacity: 0; }
@@ -145,8 +115,8 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
   90% { opacity: 1; }
   100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; }
 }
-.auth-content-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: stretch; min-height: 100%; padding: 30px 24px; padding-top: calc(30px + env(safe-area-inset-top)); padding-bottom: calc(30px + env(safe-area-inset-bottom)); max-width: 440px; margin: 0 auto; }
-.brand-logo-wrap { text-align: center; margin-bottom: 36px; animation: logoFadeIn 1s ease-out; }
+.auth-content-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: stretch; min-height: 100%; padding: 30px 24px; padding-top: calc(30px + env(safe-area-inset-top)); padding-bottom: calc(30px + env(safe-area-inset-bottom)); max-width: 440px; margin: 0 auto; overflow-y: auto; }
+.brand-logo-wrap { text-align: center; margin-bottom: 30px; animation: logoFadeIn 1s ease-out; }
 .brand-logo { max-width: 280px; width: 80%; height: auto; filter: drop-shadow(0 0 20px rgba(56,189,248,0.5)); animation: pulse 3s ease-in-out infinite; }
 @keyframes pulse {
   0%, 100% { filter: drop-shadow(0 0 20px rgba(56,189,248,0.5)); transform: scale(1); }
@@ -169,6 +139,7 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 <div id="toast"></div>
 <script>
 const API_URL = 'https://smena-2e16.onrender.com';
+const LOGO_URL = 'https://res.cloudinary.com/ddy6vmvq/image/upload/v1798545561/diting_result_bb06cbcb037e11f2b759ca93816e8a23_1.jpg';
 const app = document.getElementById('app');
 const toast = document.getElementById('toast');
 let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null };
@@ -207,7 +178,6 @@ function logout() {
 
 function fmtTime(d) { if (!d) return '—'; return new Date(d).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
 function fmtDate(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit' }); }
-function fmtDateTime(d) { if (!d) return '—'; return fmtDate(d) + ' ' + fmtTime(d); }
 function todayISO() { const d = new Date(); return d.toISOString().split('T')[0]; }
 function daysAgoISO(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().split('T')[0]; }
 function monthStartISO() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().split('T')[0]; }
@@ -240,10 +210,7 @@ async function loadReport() {
     const from = state.reportFrom || monthStartISO();
     const to = state.reportTo || todayISO();
     const q = `?from=${from}&to=${to}`;
-    const [summary, shifts] = await Promise.all([
-      api('/api/boss/report/summary' + q),
-      api('/api/boss/report/shifts' + q)
-    ]);
+    const [summary, shifts] = await Promise.all([api('/api/boss/report/summary' + q), api('/api/boss/report/shifts' + q)]);
     state.reportSummary = summary.summary;
     state.reportShifts = shifts.shifts;
     state.reportFrom = from;
@@ -262,13 +229,12 @@ async function loadSettings() {
 }
 
 function renderAuth() {
-  function renderAuth() {
   app.innerHTML = `
     <div class="auth-screen">
       <div class="auth-stars" id="authStars"></div>
       <div class="auth-content-wrap">
         <div class="brand-logo-wrap">
-          <img class="brand-logo" src="https://res.cloudinary.com/ddy6vmvq/image/upload/v1798545561/diting_result_bb06cbcb037e11f2b759ca93816e8a23_1.jpg" alt="СК АТОМ">
+          <img class="brand-logo" src="${LOGO_URL}" alt="СК АТОМ">
         </div>
         <div class="auth-form-box">
           <div class="auth-title">${isLoginMode ? 'Вход в систему' : 'Регистрация'}</div>
@@ -282,11 +248,8 @@ function renderAuth() {
     </div>`;
   document.getElementById('authBtn').onclick = handleAuth;
   document.getElementById('switchBtn').onclick = () => { isLoginMode = !isLoginMode; renderAuth(); };
-  
-  // Создаём анимированные частицы
   const stars = document.getElementById('authStars');
-  const particlesCount = 35;
-  for (let i = 0; i < particlesCount; i++) {
+  for (let i = 0; i < 35; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
     const size = 2 + Math.random() * 4;
@@ -344,22 +307,13 @@ async function switchBossTab(tab) {
 }
 
 function renderBoss() {
-  const tabs = `
-    <div class="tabs">
-      <div class="tab ${state.bossTab==='today'?'active':''}" data-tab="today">🏠 Сегодня</div>
-      <div class="tab ${state.bossTab==='report'?'active':''}" data-tab="report">📊 Отчёты</div>
-      <div class="tab ${state.bossTab==='workers'?'active':''}" data-tab="workers">👥 Люди</div>
-      <div class="tab ${state.bossTab==='settings'?'active':''}" data-tab="settings">⚙️ Настройки</div>
-    </div>`;
-  
+  const tabs = `<div class="tabs"><div class="tab ${state.bossTab==='today'?'active':''}" data-tab="today">🏠 Сегодня</div><div class="tab ${state.bossTab==='report'?'active':''}" data-tab="report">📊 Отчёты</div><div class="tab ${state.bossTab==='workers'?'active':''}" data-tab="workers">👥 Люди</div><div class="tab ${state.bossTab==='settings'?'active':''}" data-tab="settings">⚙️ Настройки</div></div>`;
   let content = '';
   if (state.bossTab === 'today') content = renderTodayTab();
   else if (state.bossTab === 'report') content = renderReportTab();
   else if (state.bossTab === 'workers') content = renderWorkersTab();
   else if (state.bossTab === 'settings') content = renderSettingsTab();
-
   app.innerHTML = `<div class="header"><div><div class="greeting">👑 Руководитель</div><div class="header-name">${state.user.fullName}</div></div><button class="logout-btn" id="logoutBtn">Выход</button></div>${tabs}<div class="content">${content}</div>`;
-  
   document.getElementById('logoutBtn').onclick = logout;
   document.querySelectorAll('.tab').forEach(t => { t.onclick = () => switchBossTab(t.dataset.tab); });
   document.querySelectorAll('.btn-approve').forEach(btn => { btn.onclick = () => approveWorker(btn.dataset.id); });
@@ -374,7 +328,6 @@ function renderBoss() {
   if (btnGeo) btnGeo.onclick = getCurrentGeo;
   const btnSave = document.getElementById('saveSettingsBtn');
   if (btnSave) btnSave.onclick = saveSettings;
-
   if (state.bossTab === 'today') {
     clearInterval(window.bossInterval);
     window.bossInterval = setInterval(async () => {
@@ -401,97 +354,19 @@ function renderReportTab() {
   const totalHours = summary.reduce((sum, r) => sum + parseFloat(r.total_hours || 0), 0);
   const totalShifts = summary.reduce((sum, r) => sum + parseInt(r.completed_shifts || 0), 0);
   const totalLate = summary.reduce((sum, r) => sum + parseInt(r.late_count || 0), 0);
-
-  return `
-    <div class="filter-box">
-      <div class="quick-buttons" style="margin-bottom: 10px;">
-        <button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button>
-        <button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button>
-        <button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button>
-      </div>
-      <div class="filter-row">
-        <input type="date" class="filter-input" id="dateFrom" value="${from}">
-        <input type="date" class="filter-input" id="dateTo" value="${to}">
-        <button class="filter-btn" id="applyReport">OK</button>
-      </div>
-    </div>
-    <div class="summary-row" style="background: linear-gradient(90deg, #065f46, #1e293b); border-left: 4px solid #22c55e;">
-      <div class="summary-info">
-        <div class="summary-name">📈 Итого за период</div>
-        <div class="summary-sub">${totalShifts} смен, опозданий: ${totalLate}</div>
-      </div>
-      <div class="summary-stat">
-        <div class="summary-hours">${totalHours.toFixed(1)}</div>
-        <div class="summary-shifts">часов</div>
-      </div>
-    </div>
-    <button class="export-btn" id="exportReport">📥 Скачать Excel (CSV)</button>
-    <div class="section">
-      <div class="section-title">👥 По сотрудникам</div>
-      ${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : summary.map(r => `
-        <div class="summary-row">
-          <div class="summary-info">
-            <div class="summary-name">${r.full_name}</div>
-            <div class="summary-sub">${r.completed_shifts} смен${r.late_count > 0 ? ' · ⏰ опозданий: ' + r.late_count : ''}${r.open_shifts > 0 ? ' · 🟢 на смене' : ''}</div>
-          </div>
-          <div class="summary-stat">
-            <div class="summary-hours">${parseFloat(r.total_hours).toFixed(1)}</div>
-            <div class="summary-shifts">часов</div>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-  `;
+  return `<div class="filter-box"><div class="quick-buttons" style="margin-bottom: 10px;"><button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button><button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button><button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button></div><div class="filter-row"><input type="date" class="filter-input" id="dateFrom" value="${from}"><input type="date" class="filter-input" id="dateTo" value="${to}"><button class="filter-btn" id="applyReport">OK</button></div></div><div class="summary-row" style="background: linear-gradient(90deg, #065f46, #1e293b); border-left: 4px solid #22c55e;"><div class="summary-info"><div class="summary-name">📈 Итого за период</div><div class="summary-sub">${totalShifts} смен, опозданий: ${totalLate}</div></div><div class="summary-stat"><div class="summary-hours">${totalHours.toFixed(1)}</div><div class="summary-shifts">часов</div></div></div><button class="export-btn" id="exportReport">📥 Скачать Excel (CSV)</button><div class="section"><div class="section-title">👥 По сотрудникам</div>${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : summary.map(r => `<div class="summary-row"><div class="summary-info"><div class="summary-name">${r.full_name}</div><div class="summary-sub">${r.completed_shifts} смен${r.late_count > 0 ? ' · ⏰ опозданий: ' + r.late_count : ''}${r.open_shifts > 0 ? ' · 🟢 на смене' : ''}</div></div><div class="summary-stat"><div class="summary-hours">${parseFloat(r.total_hours).toFixed(1)}</div><div class="summary-shifts">часов</div></div></div>`).join('')}</div>`;
 }
 
 function renderWorkersTab() {
   const w = state.workers || [];
   const approved = w.filter(x => x.approved);
   const pending = w.filter(x => !x.approved);
-  return `
-    ${pending.length ? `<div class="section"><div class="section-title pending">⚠️ Ждут одобрения (${pending.length})</div>${pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить заявку</button></div>`).join('')}</div>` : ''}
-    <div class="section">
-      <div class="section-title on-shift">✅ Активные (${approved.length})</div>
-      ${approved.length === 0 ? '<div class="empty-text">Пока нет одобренных</div>' : approved.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить сотрудника</button></div>`).join('')}
-    </div>
-  `;
+  return `${pending.length ? `<div class="section"><div class="section-title pending">⚠️ Ждут одобрения (${pending.length})</div>${pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить заявку</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">✅ Активные (${approved.length})</div>${approved.length === 0 ? '<div class="empty-text">Пока нет одобренных</div>' : approved.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-delete-worker" data-id="${p.id}" data-name="${p.full_name}">Удалить сотрудника</button></div>`).join('')}</div>`;
 }
 
 function renderSettingsTab() {
   const s = state.settings || {};
-  return `
-    <div class="settings-form">
-      <div class="info-card">
-        <div class="info-card-title">⚙️ Настройки объекта</div>
-        <div class="info-card-sub">Эти параметры применяются ко всем сотрудникам. Если стоите сейчас на объекте — нажмите «Взять координаты с моего телефона» для автоматической настройки.</div>
-      </div>
-
-      <label class="field-label">🏗 Название объекта</label>
-      <input class="input" id="setSiteName" value="${s.site_name || ''}" placeholder="Например: Склад №1">
-
-      <label class="field-label">📍 Координаты объекта (широта, долгота)</label>
-      <div class="field-row">
-        <input class="input" id="setSiteLat" value="${s.site_lat || ''}" placeholder="Широта" inputmode="decimal">
-        <input class="input" id="setSiteLon" value="${s.site_lon || ''}" placeholder="Долгота" inputmode="decimal">
-      </div>
-      <button class="btn-geo" id="getGeoBtn">📍 Взять координаты с моего телефона</button>
-      <div class="field-hint">Нажмите эту кнопку, когда стоите прямо на объекте — координаты заполнятся автоматически</div>
-
-      <label class="field-label">📏 Радиус рабочей зоны (в метрах)</label>
-      <input class="input" id="setSiteRadius" value="${s.site_radius || 300}" placeholder="300" inputmode="numeric">
-      <div class="field-hint">Отметки «в зоне» засчитываются в этом радиусе от объекта. Рекомендуется от 100 до 500 м</div>
-
-      <label class="field-label">🕘 Время начала смены</label>
-      <input class="input" id="setShiftStart" value="${s.shift_start || '09:00'}" placeholder="09:00">
-      <div class="field-hint">В формате ЧЧ:ММ. Пример: 08:30, 09:00, 10:00</div>
-
-      <label class="field-label">⏰ Допустимое опоздание (в минутах)</label>
-      <input class="input" id="setLateMinutes" value="${s.late_minutes || 10}" placeholder="10" inputmode="numeric">
-      <div class="field-hint">После скольких минут от начала смены отметка считается опозданием</div>
-
-      <button class="btn-save" id="saveSettingsBtn">💾 Сохранить настройки</button>
-    </div>
-  `;
+  return `<div class="settings-form"><div class="info-card"><div class="info-card-title">⚙️ Настройки объекта</div><div class="info-card-sub">Эти параметры применяются ко всем сотрудникам. Если стоите сейчас на объекте — нажмите «Взять координаты с моего телефона» для автоматической настройки.</div></div><label class="field-label">🏗 Название объекта</label><input class="input" id="setSiteName" value="${s.site_name || ''}" placeholder="Например: Склад №1"><label class="field-label">📍 Координаты объекта (широта, долгота)</label><div class="field-row"><input class="input" id="setSiteLat" value="${s.site_lat || ''}" placeholder="Широта" inputmode="decimal"><input class="input" id="setSiteLon" value="${s.site_lon || ''}" placeholder="Долгота" inputmode="decimal"></div><button class="btn-geo" id="getGeoBtn">📍 Взять координаты с моего телефона</button><div class="field-hint">Нажмите эту кнопку, когда стоите прямо на объекте — координаты заполнятся автоматически</div><label class="field-label">📏 Радиус рабочей зоны (в метрах)</label><input class="input" id="setSiteRadius" value="${s.site_radius || 300}" placeholder="300" inputmode="numeric"><div class="field-hint">Отметки «в зоне» засчитываются в этом радиусе от объекта. Рекомендуется от 100 до 500 м</div><label class="field-label">🕘 Время начала смены</label><input class="input" id="setShiftStart" value="${s.shift_start || '09:00'}" placeholder="09:00"><div class="field-hint">В формате ЧЧ:ММ. Пример: 08:30, 09:00, 10:00</div><label class="field-label">⏰ Допустимое опоздание (в минутах)</label><input class="input" id="setLateMinutes" value="${s.late_minutes || 10}" placeholder="10" inputmode="numeric"><div class="field-hint">После скольких минут от начала смены отметка считается опозданием</div><button class="btn-save" id="saveSettingsBtn">💾 Сохранить настройки</button></div>`;
 }
 
 async function getCurrentGeo() {
@@ -523,17 +398,7 @@ async function saveSettings() {
   btn.disabled = true;
   btn.textContent = 'Сохранение...';
   try {
-    const data = await api('/api/boss/settings', {
-      method: 'POST',
-      body: JSON.stringify({
-        site_name: document.getElementById('setSiteName').value,
-        site_lat: document.getElementById('setSiteLat').value,
-        site_lon: document.getElementById('setSiteLon').value,
-        site_radius: document.getElementById('setSiteRadius').value,
-        shift_start: document.getElementById('setShiftStart').value,
-        late_minutes: document.getElementById('setLateMinutes').value
-      })
-    });
+    const data = await api('/api/boss/settings', { method: 'POST', body: JSON.stringify({ site_name: document.getElementById('setSiteName').value, site_lat: document.getElementById('setSiteLat').value, site_lon: document.getElementById('setSiteLon').value, site_radius: document.getElementById('setSiteRadius').value, shift_start: document.getElementById('setShiftStart').value, late_minutes: document.getElementById('setLateMinutes').value }) });
     state.settings = data.settings;
     showToast('✅ Настройки сохранены');
   } catch (e) {
