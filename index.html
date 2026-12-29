@@ -52,11 +52,14 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .card-late { color: #f59e0b; font-weight: 700; margin-top: 4px; font-size: 13px; }
 .card-row { display: flex; align-items: center; }
 .avatar { width: 52px; height: 52px; border-radius: 26px; background: #334155; margin-right: 12px; object-fit: cover; flex-shrink: 0; cursor: pointer; }
-.avatar-col { flex: 1; min-width: 0; padding-right: 36px; }
+.avatar-col { flex: 1; min-width: 0; }
 .btn-approve { background: #22c55e; color: #fff; padding: 10px; border: none; border-radius: 8px; margin-top: 10px; width: 100%; font-weight: 700; cursor: pointer; }
 .btn-delete-worker { background: #7f1d1d; color: #fecaca; padding: 8px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
-.btn-del-shift { position: absolute; top: 8px; right: 8px; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); width: 32px; height: 32px; border-radius: 16px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 2; font-weight: bold; padding: 0; }
-.btn-del-shift:active { background: #ef4444; color: #fff; }
+.card-actions { display: flex; gap: 6px; margin-top: 10px; }
+.btn-card-action { flex: 1; background: #0f172a; color: #22d3ee; border: 1px solid #334155; padding: 9px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.btn-card-action.danger { color: #ef4444; border-color: rgba(239,68,68,0.3); }
+.btn-card-action:active { background: #1e3a8a; }
+.btn-card-action.danger:active { background: #7f1d1d; color: #fff; }
 .empty-text { color: #64748b; font-style: italic; text-align: center; padding: 14px; }
 .filter-box { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 16px; }
 .filter-row { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -190,6 +193,13 @@ function photoSrc(p) {
   return API_URL + p;
 }
 
+function openMap(lat, lon, name) {
+  if (!lat || !lon) { showToast('Координаты не записаны', 'error'); return; }
+  const label = encodeURIComponent(name || 'Отметка');
+  const url = `https://yandex.ru/maps/?pt=${lon},${lat}&z=17&l=map&whatshere%5Bpoint%5D=${lon}%2C${lat}&whatshere%5Bzoom%5D=17`;
+  window.open(url, '_blank');
+}
+
 async function loadMe() {
   try {
     const data = await api('/api/me');
@@ -320,7 +330,8 @@ function renderBoss() {
   document.querySelectorAll('.tab').forEach(t => { t.onclick = () => switchBossTab(t.dataset.tab); });
   document.querySelectorAll('.btn-approve').forEach(btn => { btn.onclick = () => approveWorker(btn.dataset.id); });
   document.querySelectorAll('.btn-delete-worker').forEach(btn => { btn.onclick = () => deleteWorker(btn.dataset.id, btn.dataset.name); });
-  document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = (e) => { e.stopPropagation(); deleteShift(btn.dataset.id, btn.dataset.info); }; });
+  document.querySelectorAll('.btn-map').forEach(btn => { btn.onclick = () => openMap(btn.dataset.lat, btn.dataset.lon, btn.dataset.name); });
+  document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
   document.querySelectorAll('.avatar[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
   document.querySelectorAll('.quick-btn').forEach(b => { b.onclick = () => quickRange(b.dataset.range); });
   const btnApply = document.getElementById('applyReport');
@@ -349,7 +360,12 @@ function renderTodayTab() {
   const renderCard = (s, isDone) => {
     const info = `${s.full_name}, ${fmtDate(s.start_time)} ${fmtTime(s.start_time)}${s.end_time ? ' - ' + fmtTime(s.end_time) : ''}`;
     const safeInfo = info.replace(/"/g, '&quot;');
-    return `<div class="card${isDone ? ' done' : ''}"><button class="btn-del-shift" data-id="${s.id}" data-info="${safeInfo}" title="Удалить смену">✕</button><div class="card-row">${s.start_photo ? `<img class="avatar" src="${photoSrc(s.start_photo)}" data-photo="${photoSrc(s.start_photo)}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div>${isDone ? `<div class="card-sub">Время: ${fmtTime(s.start_time)} — ${fmtTime(s.end_time)}</div>` : `<div class="card-sub">Пришёл: ${fmtTime(s.start_time)}</div><div class="card-sub">📍 ${s.start_place || '—'}</div>${s.is_late ? '<div class="card-late">⏰ Опоздал</div>' : ''}`}</div></div></div>`;
+    const safeName = (s.full_name || '').replace(/"/g, '&quot;');
+    const lat = isDone && s.end_lat ? s.end_lat : s.start_lat;
+    const lon = isDone && s.end_lon ? s.end_lon : s.start_lon;
+    const mapBtn = (lat && lon) ? `<button class="btn-card-action btn-map" data-lat="${lat}" data-lon="${lon}" data-name="${safeName}">🗺 На карте</button>` : '';
+    const delBtn = `<button class="btn-card-action danger btn-del-shift" data-id="${s.id}" data-info="${safeInfo}">🗑 Удалить</button>`;
+    return `<div class="card${isDone ? ' done' : ''}"><div class="card-row">${s.start_photo ? `<img class="avatar" src="${photoSrc(s.start_photo)}" data-photo="${photoSrc(s.start_photo)}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div>${isDone ? `<div class="card-sub">Время: ${fmtTime(s.start_time)} — ${fmtTime(s.end_time)}</div><div class="card-sub">📍 ${s.end_place || s.start_place || '—'}</div>` : `<div class="card-sub">Пришёл: ${fmtTime(s.start_time)}</div><div class="card-sub">📍 ${s.start_place || '—'}</div>${s.is_late ? '<div class="card-late">⏰ Опоздал</div>' : ''}`}</div></div><div class="card-actions">${mapBtn}${delBtn}</div></div>`;
   };
   return `${d.pending.length ? `<div class="section"><div class="section-title pending">⚠️ Заявки на доступ (${d.pending.length})</div>${d.pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">🟢 Сейчас на смене (${d.onShift.length})</div>${d.onShift.length === 0 ? '<div class="empty-text">Сейчас никого на смене нет</div>' : d.onShift.map(s => renderCard(s, false)).join('')}</div><div class="section"><div class="section-title done">🏁 Завершили смену (${d.done.length})</div>${d.done.length === 0 ? '<div class="empty-text">Пока никто не завершил</div>' : d.done.map(s => renderCard(s, true)).join('')}</div>`;
 }
@@ -485,7 +501,6 @@ async function deleteShift(id, info) {
     await api(`/api/boss/shifts/${id}`, { method: 'DELETE' });
     showToast('Смена удалена ✅');
     if (state.bossTab === 'today') { await loadBoss(); }
-    else if (state.bossTab === 'report') { state.reportSummary = null; await loadReport(); }
     renderBoss();
   } catch (e) { showToast(e.message, 'error'); }
 }
