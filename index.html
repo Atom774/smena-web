@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+  
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1e3a8a">
@@ -234,7 +235,7 @@ async function loadSettings() {
 }
 
 function renderAuth() {
-  app.innerHTML = `<div class="content"><div class="auth-box"><div class="logo"> ⚛ СК Атом</div><div class="sub-logo">${isLoginMode ? 'Вход в систему' : 'Регистрация'}</div>${!isLoginMode ? '<input class="input" id="fullName" placeholder="Фамилия и Имя">' : ''}<input class="input" id="phone" placeholder="Номер телефона" inputmode="tel"><input class="input" id="password" type="password" placeholder="Пароль (от 6 символов)"><button class="btn-primary" id="authBtn">${isLoginMode ? 'Войти' : 'Зарегистрироваться'}</button><button class="link-btn" id="switchBtn">${isLoginMode ? 'Первый раз? Зарегистрироваться' : 'Уже есть аккаунт? Войти'}</button></div></div>`;
+  app.innerHTML = `<div class="content"><div class="auth-box"><div class="logo">СК Атом</div><div class="sub-logo">${isLoginMode ? 'Вход в систему' : 'Регистрация'}</div>${!isLoginMode ? '<input class="input" id="fullName" placeholder="Фамилия и Имя">' : ''}<input class="input" id="phone" placeholder="Номер телефона" inputmode="tel"><input class="input" id="password" type="password" placeholder="Пароль (от 6 символов)"><button class="btn-primary" id="authBtn">${isLoginMode ? 'Войти' : 'Зарегистрироваться'}</button><button class="link-btn" id="switchBtn">${isLoginMode ? 'Первый раз? Зарегистрироваться' : 'Уже есть аккаунт? Войти'}</button></div></div>`;
   document.getElementById('authBtn').onclick = handleAuth;
   document.getElementById('switchBtn').onclick = () => { isLoginMode = !isLoginMode; renderAuth(); };
 }
