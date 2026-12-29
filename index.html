@@ -213,12 +213,139 @@ function closeCamera() {
   render();
 }
 
+Понял — значит нужно обновить код. Исправим прямо на GitHub (чтобы облако подхватило новую версию за пару минут). Я переделал логику: теперь приложение **сначала спрашивает геопозицию**, и Safari точно покажет окошко разрешения.
+
+---
+
+## Шаг 1. Открываем index.html на GitHub
+
+1. Откройте: **[github.com/Atom774/smena-web/blob/main/index.html](https://github.com/Atom774/smena-web/blob/main/index.html)**
+2. Справа над кодом нажмите иконку **карандаша** ✏️ *(Edit this file)*
+
+---
+
+## Шаг 2. Находим нужный блок
+
+Нажмите **`Ctrl + F`** (в редакторе GitHub) → введите:
+```
+async function capturePhoto
+```
+Нажмите Enter — редактор прокрутит к нужной строке.
+
+---
+
+## Шаг 3. Заменяем функцию
+
+Вы увидите функцию, которая начинается так:
+```javascript
 async function capturePhoto() {
   const btn = document.getElementById('captureBtn');
   const hint = document.getElementById('hint');
   btn.disabled = true;
-  hint.textContent = 'Определение геопозиции...';
+  ...
+}
+```
+
+**Выделите** её полностью — от `async function capturePhoto() {` до закрывающей `}` (всего ~25 строк). И **замените** на вот эту улучшенную версию:
+
+```javascript
+async function capturePhoto() {
+  const btn = document.getElementById('captureBtn');
+  const hint = document.getElementById('hint');
+  btn.disabled = true;
+  hint.textContent = '📍 Определение геопозиции...';
+  
+  let pos;
   try {
+    pos = await new Promise((resolve, reject) => {
+      if (!navigator.geolocation) return reject(new Error('Геопозиция не поддерживается браузером'));
+      const timer = setTimeout(() => reject(new Error('Геопозиция не определилась за 20 сек. Проверьте, включён ли GPS/геолокация в настройках')), 20000);
+      navigator.geolocation.getCurrentPosition(
+        (p) => { clearTimeout(timer); resolve(p); },
+        (err) => {
+          clearTimeout(timer);
+          if (err.code === 1) reject(new Error('Разрешите геопозицию: Настройки → Safari → Геопозиция → Разрешить'));
+          else if (err.code === 2) reject(new Error('Нет сигнала GPS. Выйдите на улицу или подождите'));
+          else if (err.code === 3) reject(new Error('Геопозиция слишком долго определяется'));
+          else reject(new Error('Ошибка геопозиции: ' + err.message));
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+      );
+    });
+  } catch (e) {
+    showToast(e.message, 'error');
+    btn.disabled = false;
+    hint.textContent = 'Нажмите для селфи';
+    return;
+  }
+
+  hint.textContent = '📤 Отправка на сервер...';
+  try {
+    const video = document.getElementById('video');
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.5));
+    const formData = new FormData();
+    formData.append('photo', blob, 'shift.jpg');
+    formData.append('lat', String(pos.coords.latitude));
+    formData.append('lon', String(pos.coords.longitude));
+    const endpoint = state.cameraAction === 'start' ? '/api/shifts/start' : '/api/shifts/end';
+    await api(endpoint, { method: 'POST', body: formData });
+    showToast(state.cameraAction === 'start' ? '🟢 Смена открыта!' : '🔴 Смена завершена!');
+    closeCamera();
+    await loadMe();
+  } catch (e) {
+    showToast(e.message || 'Ошибка отправки', 'error');
+    btn.disabled = false;
+    hint.textContent = 'Нажмите для селфи';
+  }
+}
+```
+
+---
+
+## Шаг 4. Сохраняем
+
+1. Прокрутите страницу вниз до блока **«Commit changes»**
+2. Можно ничего не писать — просто нажмите зелёную кнопку **«Commit changes»** → во всплывающем окне ещё раз **«Commit changes»**
+
+---
+
+## Шаг 5. Render сам пересоберёт сайт
+
+Через 30–60 секунд Render обновит сайт. Можно это проверить в [dashboard.render.com](https://dashboard.render.com) → **smena-app** → вкладка **Events** — там появится новый deploy.
+
+---
+
+## Шаг 6. Чистим кэш Safari на iPhone (обязательно!)
+
+Safari **очень любит** показывать старую версию сайта. Почистим:
+
+1. **Настройки → Safari → Очистить историю и данные**
+2. Подтвердить
+
+Или проще — **полностью закрыть** Safari (смахнуть вверх и убрать карточку) и открыть снова.
+
+---
+
+## Шаг 7. Главная проверка 🎯
+
+1. Откройте Safari → `https://smena-app.onrender.com`
+2. Войдите → **«📸 НАЧАТЬ СМЕНУ»** → откроется камера
+3. Нажмите белый круг → теперь **текст подсказки покажет**, что именно делает приложение:
+   - *«📍 Определение геопозиции...»* → если GPS отключён, вы увидите **понятное сообщение** что именно сделать
+   - *«📤 Отправка на сервер...»* → геопозиция получена, идёт отправка
+   - **«🟢 Смена открыта!»** → ✅ всё сработало!
+
+---
+
+### Напишите мне:
+1. Какое **точно сообщение** теперь показывает приложение после нажатия кнопки?
+2. **Появилось ли** окошко Safari сверху с вопросом о геопозиции?
+
+По этим двум ответам сразу найдём оставшуюся причину и закроем вопрос! 🚀
     const pos = await new Promise((resolve, reject) => { navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }); });
     hint.textContent = 'Отправка на сервер...';
     const video = document.getElementById('video');
