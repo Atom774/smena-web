@@ -45,20 +45,18 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 .section-title.pending { color: #f59e0b; }
 .section-title.on-shift { color: #22c55e; }
 .section-title.done { color: #94a3b8; }
-.card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; }
+.card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 8px; position: relative; }
 .card.done { opacity: 0.78; }
 .card-name { color: #fff; font-size: 15px; font-weight: 700; }
 .card-sub { color: #94a3b8; font-size: 13px; margin-top: 3px; }
 .card-late { color: #f59e0b; font-weight: 700; margin-top: 4px; font-size: 13px; }
 .card-row { display: flex; align-items: center; }
 .avatar { width: 52px; height: 52px; border-radius: 26px; background: #334155; margin-right: 12px; object-fit: cover; flex-shrink: 0; cursor: pointer; }
-.avatar-col { flex: 1; min-width: 0; }
+.avatar-col { flex: 1; min-width: 0; padding-right: 36px; }
 .btn-approve { background: #22c55e; color: #fff; padding: 10px; border: none; border-radius: 8px; margin-top: 10px; width: 100%; font-weight: 700; cursor: pointer; }
-.btn-delete-worker { background: #7f1d1d;.btn-del-shift { position: absolute; top: 8px; right: 8px; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); width: 32px; height: 32px; border-radius: 16px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; z-index: 2; }
-                     .btn-del-shift { position: absolute; top: 8px; right: 8px; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); width: 32px; height: 32px; border-radius: 16px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; }
-.card { position: relative; }
-.btn-del-shift:hover { background: #ef4444; color: #fff; }
-.card { position: relative; } color: #fecaca; padding: 8px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
+.btn-delete-worker { background: #7f1d1d; color: #fecaca; padding: 8px; border: none; border-radius: 8px; margin-top: 6px; width: 100%; font-weight: 600; cursor: pointer; font-size: 13px; }
+.btn-del-shift { position: absolute; top: 8px; right: 8px; background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); width: 32px; height: 32px; border-radius: 16px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; z-index: 2; font-weight: bold; padding: 0; }
+.btn-del-shift:active { background: #ef4444; color: #fff; }
 .empty-text { color: #64748b; font-style: italic; text-align: center; padding: 14px; }
 .filter-box { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 16px; }
 .filter-row { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -121,7 +119,10 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 }
 .auth-content-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: stretch; min-height: 100%; padding: 30px 24px; padding-top: calc(30px + env(safe-area-inset-top)); padding-bottom: calc(30px + env(safe-area-inset-bottom)); max-width: 440px; margin: 0 auto; overflow-y: auto; }
 .brand-logo-wrap { text-align: center; margin-bottom: 30px; animation: logoFadeIn 1s ease-out; }
-.brand-logo { max-width: 340px; width: 92%; height: auto; padding: 0 10px; mix-blend-mode: screen; filter: drop-shadow(0 0 25px rgba(56,189,248,0.7)); animation: pulse 3s ease-in-out infinite; }
+.brand-logo { max-width: 340px; width: 92%; height: auto; padding: 0 10px; filter: drop-shadow(0 0 20px rgba(56,189,248,0.5)); animation: pulse 3s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(56,189,248,0.5)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 35px rgba(56,189,248,0.8)); transform: scale(1.03); }
 }
 @keyframes logoFadeIn {
   from { opacity: 0; transform: translateY(-20px); }
@@ -140,7 +141,8 @@ html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMa
 <div id="toast"></div>
 <script>
 const API_URL = 'https://smena-2e16.onrender.com';
-const LOGO_URL = '/logo.png';const app = document.getElementById('app');
+const LOGO_URL = '/logo.png';
+const app = document.getElementById('app');
 const toast = document.getElementById('toast');
 let state = { token: null, user: null, openShift: null, bossData: null, cameraAction: null, stream: null, bossTab: 'today', reportFrom: null, reportTo: null, reportSummary: null, reportShifts: null, workers: null, settings: null };
 let isLoginMode = true;
@@ -317,8 +319,8 @@ function renderBoss() {
   document.getElementById('logoutBtn').onclick = logout;
   document.querySelectorAll('.tab').forEach(t => { t.onclick = () => switchBossTab(t.dataset.tab); });
   document.querySelectorAll('.btn-approve').forEach(btn => { btn.onclick = () => approveWorker(btn.dataset.id); });
-  document.querySelectorAll('.btn-delete-worker').forEach(btn => { btn.onclick = () => deleteWorker(btn.dataset.id, btn.dataset.name); });  document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
-    document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = () => deleteShift(btn.dataset.id, btn.dataset.info); });
+  document.querySelectorAll('.btn-delete-worker').forEach(btn => { btn.onclick = () => deleteWorker(btn.dataset.id, btn.dataset.name); });
+  document.querySelectorAll('.btn-del-shift').forEach(btn => { btn.onclick = (e) => { e.stopPropagation(); deleteShift(btn.dataset.id, btn.dataset.info); }; });
   document.querySelectorAll('.avatar[data-photo]').forEach(a => { a.onclick = () => openPhoto(a.dataset.photo); });
   document.querySelectorAll('.quick-btn').forEach(b => { b.onclick = () => quickRange(b.dataset.range); });
   const btnApply = document.getElementById('applyReport');
@@ -345,11 +347,13 @@ function renderBoss() {
 function renderTodayTab() {
   const d = state.bossData || { onShift: [], done: [], pending: [] };
   const renderCard = (s, isDone) => {
-    const info = `${s.full_name} — ${fmtDate(s.start_time)} ${fmtTime(s.start_time)}${s.end_time ? ' — ' + fmtTime(s.end_time) : ''}`;
-    return `<div class="card${isDone ? ' done' : ''}"><button class="btn-del-shift" data-id="${s.id}" data-info="${info}" title="Удалить смену">✕</button><div class="card-row">${s.start_photo ? `<img class="avatar" src="${photoSrc(s.start_photo)}" data-photo="${photoSrc(s.start_photo)}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div>${isDone ? `<div class="card-sub">Время: ${fmtTime(s.start_time)} — ${fmtTime(s.end_time)}</div>` : `<div class="card-sub">Пришёл: ${fmtTime(s.start_time)}</div><div class="card-sub">📍 ${s.start_place || '—'}</div>${s.is_late ? '<div class="card-late">⏰ Опоздал</div>' : ''}`}</div></div></div>`;
+    const info = `${s.full_name}, ${fmtDate(s.start_time)} ${fmtTime(s.start_time)}${s.end_time ? ' - ' + fmtTime(s.end_time) : ''}`;
+    const safeInfo = info.replace(/"/g, '&quot;');
+    return `<div class="card${isDone ? ' done' : ''}"><button class="btn-del-shift" data-id="${s.id}" data-info="${safeInfo}" title="Удалить смену">✕</button><div class="card-row">${s.start_photo ? `<img class="avatar" src="${photoSrc(s.start_photo)}" data-photo="${photoSrc(s.start_photo)}">` : '<div class="avatar"></div>'}<div class="avatar-col"><div class="card-name">${s.full_name}</div>${isDone ? `<div class="card-sub">Время: ${fmtTime(s.start_time)} — ${fmtTime(s.end_time)}</div>` : `<div class="card-sub">Пришёл: ${fmtTime(s.start_time)}</div><div class="card-sub">📍 ${s.start_place || '—'}</div>${s.is_late ? '<div class="card-late">⏰ Опоздал</div>' : ''}`}</div></div></div>`;
   };
   return `${d.pending.length ? `<div class="section"><div class="section-title pending">⚠️ Заявки на доступ (${d.pending.length})</div>${d.pending.map(p => `<div class="card"><div class="card-name">${p.full_name}</div><div class="card-sub">Тел: ${p.phone}</div><button class="btn-approve" data-id="${p.id}">Одобрить доступ</button></div>`).join('')}</div>` : ''}<div class="section"><div class="section-title on-shift">🟢 Сейчас на смене (${d.onShift.length})</div>${d.onShift.length === 0 ? '<div class="empty-text">Сейчас никого на смене нет</div>' : d.onShift.map(s => renderCard(s, false)).join('')}</div><div class="section"><div class="section-title done">🏁 Завершили смену (${d.done.length})</div>${d.done.length === 0 ? '<div class="empty-text">Пока никто не завершил</div>' : d.done.map(s => renderCard(s, true)).join('')}</div>`;
 }
+
 function renderReportTab() {
   const from = state.reportFrom || monthStartISO();
   const to = state.reportTo || todayISO();
@@ -485,16 +489,7 @@ async function deleteShift(id, info) {
     renderBoss();
   } catch (e) { showToast(e.message, 'error'); }
 }
-async function deleteShift(id, info) {
-  if (!confirm(`Удалить смену?\n\n${info}\n\nЭто действие нельзя отменить.`)) return;
-  try {
-    await api(`/api/boss/shifts/${id}`, { method: 'DELETE' });
-    showToast('Смена удалена ✅');
-    if (state.bossTab === 'today') { await loadBoss(); }
-    else if (state.bossTab === 'report') { state.reportSummary = null; await loadReport(); }
-    renderBoss();
-  } catch (e) { showToast(e.message, 'error'); }
-}
+
 function openPhoto(url) {
   const modal = document.createElement('div');
   modal.className = 'photo-modal';
