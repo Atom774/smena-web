@@ -429,12 +429,12 @@ function renderReportTab() {
     const rate = getEffectiveRate(r.hourly_rate);
     return rate ? sum + parseFloat(r.total_hours) * rate : sum;
   }, 0);
-  return `<div class="filter-box"><div class="quick-buttons" style="margin-bottom: 10px;"><button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button><button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button><button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button></div><div class="filter-row"><input type="date" class="filter-input" id="dateFrom" value="${from}"><input type="date" class="filter-input" id="dateTo" value="${to}"><button class="filter-btn" id="applyReport">OK</button></div></div><div class="summary-row no-click" style="background: linear-gradient(90deg, #065f46, #1e293b); border-left: 4px solid #22c55e;"><div class="summary-info"><div class="summary-name">📈 Итого за период</div><div class="summary-sub">${totalShifts} смен, опозданий: ${totalLate}</div>${totalSalary > 0 ? `<div class="summary-salary">💰 Всего к выплате: ${fmtMoney(totalSalary)}</div>` : ''}</div><div class="summary-stat"><div class="summary-hours">${totalHours.toFixed(1)}</div><div class="summary-shifts">часов</div></div></div><button class="export-btn" id="exportReport">📥 Скачать Excel (CSV)</button><div class="section"><div class="section-title">👥 По сотрудникам (нажмите на имя для истории)</div>${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : summary.map(r => {
+  return `<div class="filter-box"><div class="quick-buttons" style="margin-bottom: 10px;"><button class="quick-btn ${activeRange==='today'?'active':''}" data-range="today">Сегодня</button><button class="quick-btn ${activeRange==='week'?'active':''}" data-range="week">7 дней</button><button class="quick-btn ${activeRange==='month'?'active':''}" data-range="month">Месяц</button></div><div class="filter-row"><input type="date" class="filter-input" id="dateFrom" value="${from}"><input type="date" class="filter-input" id="dateTo" value="${to}"><button class="filter-btn" id="applyReport">OK</button></div></div><div class="summary-row no-click" style="background: linear-gradient(90deg, #065f46, #1e293b); border-left: 4px solid #22c55e;"><div class="summary-info"><div class="summary-name">📈 Итого за период</div><div class="summary-sub">${totalShifts} смен, опозданий: ${totalLate}</div>${totalSalary > 0 ? `<div class="summary-salary">💰 Всего к выплате: ${fmtMoney(totalSalary)}</div>` : ''}</div><div class="summary-stat"><div class="summary-hours">${totalHours.toFixed(0)}</div><div class="summary-shifts">часов</div></div></div><button class="export-btn" id="exportReport">📥 Скачать Excel (CSV)</button><div class="section"><div class="section-title">👥 По сотрудникам (нажмите на имя для истории)</div>${summary.length === 0 ? '<div class="empty-text">Нет данных за этот период</div>' : summary.map(r => {
     const rate = getEffectiveRate(r.hourly_rate);
     const hours = parseFloat(r.total_hours);
     const salary = rate ? hours * rate : null;
     const safeName = (r.full_name || '').replace(/"/g, '&quot;');
-    return `<div class="summary-row person-click" data-id="${r.id}" data-name="${safeName}" data-phone="${r.phone || ''}" data-rate="${r.hourly_rate || ''}"><div class="summary-info"><div class="summary-name">${r.full_name}</div><div class="summary-sub">${r.completed_shifts} смен${r.late_count > 0 ? ' · ⏰ опозданий: ' + r.late_count : ''}${r.open_shifts > 0 ? ' · 🟢 на смене' : ''}</div>${salary !== null ? `<div class="summary-salary">💰 ${fmtMoney(salary)}${rate ? ` (${rate} ₽/ч)` : ''}</div>` : '<div class="summary-salary-empty">Ставка не задана</div>'}</div><div class="summary-stat"><div class="summary-hours">${hours.toFixed(1)}</div><div class="summary-shifts">часов</div></div><div class="summary-arrow">›</div></div>`;
+    return `<div class="summary-row person-click" data-id="${r.id}" data-name="${safeName}" data-phone="${r.phone || ''}" data-rate="${r.hourly_rate || ''}"><div class="summary-info"><div class="summary-name">${r.full_name}</div><div class="summary-sub">${r.completed_shifts} смен${r.late_count > 0 ? ' · ⏰ опозданий: ' + r.late_count : ''}${r.open_shifts > 0 ? ' · 🟢 на смене' : ''}</div>${salary !== null ? `<div class="summary-salary">💰 ${fmtMoney(salary)}${rate ? ` (${rate} ₽/ч)` : ''}</div>` : '<div class="summary-salary-empty">Ставка не задана</div>'}</div><div class="summary-stat"><div class="summary-hours">${hours.toFixed(0)}</div><div class="summary-shifts">часов</div></div><div class="summary-arrow">›</div></div>`;
   }).join('')}</div>`;
 }
 
@@ -514,7 +514,7 @@ function renderPersonView() {
           </div>
         </div>
         ${s.end_time ? `<div class="shift-bottom-info">
-          <div class="shift-hours-info">⏱ ${hours.toFixed(1)} ч</div>
+          <div class="shift-hours-info">⏱ ${hours.toFixed(0)} ч</div>
           ${salary !== null ? `<div class="shift-salary-info">💰 ${fmtMoney(salary)}</div>` : '<div class="shift-salary-info" style="color:#64748b;">нет ставки</div>'}
         </div>` : ''}
         <div class="card-actions">${mapBtn}${delBtn}</div>
@@ -544,7 +544,8 @@ function renderPersonView() {
             <div class="person-stat-label">Смен</div>
           </div>
           <div class="person-stat">
-            <div class="person-stat-value">${totalHours.toFixed(1)}</div>
+            <div class="person-stat-value">${totalHours.toFixed(0 )}</div>
+                                                                  
             <div class="person-stat-label">Часов</div>
           </div>
           <div class="person-stat">
@@ -661,7 +662,7 @@ function exportExcel() {
     const hours = s.end_time ? ((new Date(s.end_time) - new Date(s.start_time)) / 3600000) : 0;
     const rate = s.hourly_rate !== null && s.hourly_rate !== undefined ? parseFloat(s.hourly_rate) : (defRate > 0 ? defRate : null);
     const sum = rate && hours ? Math.round(hours * rate) : '';
-    csv += [s.full_name, s.phone, fmtDate(s.start_time), fmtTime(s.start_time), s.end_time ? fmtTime(s.end_time) : 'на смене', hours ? hours.toFixed(1) : '', rate || '', sum, s.start_place || '', s.is_late ? 'да' : ''].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
+    csv += [s.full_name, s.phone, fmtDate(s.start_time), fmtTime(s.start_time), s.end_time ? fmtTime(s.end_time) : 'на смене', hours ? hours.toFixed(0) : '', rate || '', sum, s.start_place || '', s.is_late ? 'да' : ''].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
   });
   const bom = '\ufeff';
   const blob = new Blob([bom + csv], { type: 'text/csv;charset=utf-8' });
